@@ -7,31 +7,32 @@
   <meta name="description" content="青松 PINEASE 是扎根纽约的 501(c)(3) 非营利文化与音乐平台。连接文化，滋养社区。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Sans+SC:wght@400;500&family=Noto+Serif+SC:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/site.css" />
 </head>
 <body class="is-zh">
-  <!-- Minimal Sticky Header -->
+  <!-- Paper Running Header -->
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="wrap header-inner">
       <a class="brand-link" href="#top" aria-label="青松 PINEASE">
         <img class="brand-logo" src="./assets/brand/lockup-full-pine.svg" alt="青松 PINEASE" />
       </a>
 
       <nav class="site-nav" aria-label="Primary">
-        <a class="nav-link" href="#upcoming">
+        <a class="nav-link" href="#playbill">
           <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="navUpcoming">正在售票</span>
         </a>
-        <a class="nav-link" href="#archive" data-i18n="navArchive">以往活动</a>
-        <a class="nav-link" href="#shop" data-i18n="navShop">品牌周边</a>
-        <a class="nav-link" href="#join" data-i18n="navJoin">加入我们</a>
+        <a class="nav-link" href="#archive" data-i18n="navArchive">往期相聚</a>
+        <a class="nav-link" href="#objects" data-i18n="navShop">器物志</a>
+        <a class="nav-link" href="#colophon" data-i18n="navJoin">同行</a>
       </nav>
 
       <div class="header-tools">
         <button id="lang-btn" class="tool-btn" type="button">EN</button>
-        <button id="bag-open-btn" class="tool-btn is-label" type="button">
-          <span data-i18n="bagLabel">购物袋</span>
+        <span class="tool-sep" aria-hidden="true">/</span>
+        <button id="bag-open-btn" class="tool-btn" type="button">
+          <span data-i18n="bagLabel">袋</span>
           <span id="bag-count" class="bag-count">(0)</span>
         </button>
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu">≡</button>
@@ -39,146 +40,203 @@
     </div>
 
     <nav id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile navigation">
-      <a class="nav-link" href="#upcoming"><span class="live-dot"></span><span data-i18n="navUpcoming">正在售票</span></a>
-      <a class="nav-link" href="#archive" data-i18n="navArchive">以往活动</a>
-      <a class="nav-link" href="#shop" data-i18n="navShop">品牌周边</a>
-      <a class="nav-link" href="#join" data-i18n="navJoin">加入我们</a>
+      <a class="nav-link" href="#playbill"><span class="live-dot"></span><span data-i18n="navUpcoming">正在售票</span></a>
+      <a class="nav-link" href="#archive" data-i18n="navArchive">往期相聚</a>
+      <a class="nav-link" href="#objects" data-i18n="navShop">器物志</a>
+      <a class="nav-link" href="#colophon" data-i18n="navJoin">同行</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- Deep Pine Poster Hero -->
-    <section class="hero grain">
-      <img class="hero-tree" src="./assets/brand/mark-tree-cream-sm.png" alt="" aria-hidden="true" />
-      <div class="container">
-        <div class="hero-inner">
-          <p class="hero-kicker">NEW YORK · 501(C)(3) NONPROFIT · PINEASE001 — 024</p>
-          <h1 class="hero-title" data-i18n="heroTitle">连接文化，滋养社区</h1>
-          <p class="hero-sub" data-i18n="heroSub">Community · Culture · Connection</p>
-          <p class="hero-desc" data-i18n="heroDesc">扎根纽约的非营利文化交流与现场音乐平台。以室内乐、艺术对谈与传统节庆游园，联结东方底蕴与当代纽约，让每一场离线相聚成为城市里的暖意。</p>
+    <!-- COVER SPREAD: Paper Monograph Opening -->
+    <section class="cover-spread">
+      <div class="wrap">
+        <div class="cover-folio">
+          <span data-i18n="coverIssue">纽约 · 第 024 期 · 2026 冬</span>
+          <span class="folio-rule" aria-hidden="true"></span>
+          <span>PINEASE · NEW YORK · 501(C)(3)</span>
+        </div>
 
-          <div class="hero-actions">
-            <a class="btn-vermilion" href="#upcoming" data-i18n="heroPrimaryCta">冬日颂歌 · 正在售票 →</a>
-            <a class="btn-hero-link" href="#archive" data-i18n="heroSecondaryCta">浏览 24 场活动档案 →</a>
+        <div class="cover-grid">
+          <!-- Left Editorial Column -->
+          <div class="cover-left">
+            <aside class="vertical-note" aria-hidden="true" data-i18n="verticalNote">青松音乐季 · 纽约</aside>
+
+            <div class="cover-copy">
+              <h1 class="cover-title" data-i18n="coverTitle">松下相逢，<br />闻声见暖。</h1>
+              <p class="cover-sub" data-i18n="coverSub">Community · Culture · Connection</p>
+              <p class="cover-essay" data-i18n="coverEssay">扎根纽约的非营利文化与现场音乐平台。以室内乐、艺术对谈与节庆游园，将东方的从容底蕴安放进曼哈顿的教堂与剧场，让每一次离线相聚留有余温。</p>
+
+              <div class="cover-links">
+                <a class="ed-link is-vermilion" href="#playbill" data-i18n="coverPrimary">冬日颂歌 · 正在售票 →</a>
+                <a class="ed-link" href="#archive" data-i18n="coverSecondary">翻阅二十四场相聚</a>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-facts">
+          <!-- Right Hanging Plate (Live #024 Concert Poster) -->
+          <figure class="cover-plate">
+            <a class="plate-link" href="#playbill">
+              <span class="plate-seal"><span class="live-dot"></span><span data-i18n="plateSeal">正在售票</span></span>
+              <img id="cover-poster-img" src="./assets/covers/024.jpg" alt="冬日颂歌 · 2026-27 青松音乐季" />
+            </a>
+            <figcaption class="plate-caption">
+              <span class="cap-index">Fig. 024</span>
+              <span id="cover-caption-text" data-i18n="coverCaption">冬日颂歌 · 12月20日 西村圣约翰教堂 · $12 起</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER I: Deep Pine Concert Room (Playbill) -->
+    <section id="playbill" class="pine-room">
+      <img class="room-watermark" src="./assets/brand/mark-tree-cream-sm.png" alt="" aria-hidden="true" />
+      <div class="wrap">
+        <div class="chapter-bar is-dark">
+          <span class="chapter-num">I.</span>
+          <span class="chapter-label" data-i18n="ch1Label">正在售票 · 当季音乐会节目单</span>
+          <span class="chapter-right">ON SALE NOW</span>
+        </div>
+
+        <div id="playbill-mount" class="playbill-spread"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER II: Curatorial Archive (Editorial Spreads + Hover Index) -->
+    <section id="archive" class="archive-section">
+      <div class="wrap">
+        <div class="chapter-bar">
+          <span class="chapter-num">II.</span>
+          <span class="chapter-label" data-i18n="ch2Label">往期相聚 · 纽约画册</span>
+          <span class="chapter-right">PINEASE 001 — 023</span>
+        </div>
+
+        <div class="archive-intro">
+          <h2 class="section-display" data-i18n="archiveTitle">二十三场已经落幕的夜晚</h2>
+          <p class="section-aside" data-i18n="archiveAside">从卡内基音乐厅旁的沙龙、西村古老教堂的弦乐夜，到哈德逊河畔的中秋与端午游园。每一张底片，都是一次离线相逢的见证。</p>
+        </div>
+
+        <!-- Curated 6 Asymmetric Gallery Spreads (no card boxes) -->
+        <div id="curated-spreads" class="curated-spreads"></div>
+
+        <!-- Chronological Playbill Index with Sticky Hover Plate -->
+        <div class="index-block">
+          <div class="index-header">
             <div>
-              <div class="fact-num">24</div>
-              <div class="fact-label" data-i18n="factEvents">纽约现场活动</div>
+              <h3 class="index-title" data-i18n="indexTitle">完整演出编年目录</h3>
+              <p class="index-hint" data-i18n="indexHint">移动光标至任意一场即可显影现场底片，点击阅读完整回顾。</p>
             </div>
-            <div>
-              <div class="fact-num">501(c)(3)</div>
-              <div class="fact-label" data-i18n="factNonprofit">美国联邦免税非营利机构</div>
-            </div>
-            <div>
-              <div class="fact-num">100%</div>
-              <div class="fact-label" data-i18n="factProceeds">票务与周边净收益回馈社区</div>
+            <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Event category"></div>
+          </div>
+
+          <div class="index-layout">
+            <div id="index-rows" class="index-rows"></div>
+
+            <aside class="index-stage" aria-live="polite">
+              <div id="stage-frame" class="stage-frame">
+                <div class="stage-plate">
+                  <img id="stage-img" src="./assets/covers/023.jpg" alt="" />
+                </div>
+                <div class="stage-meta">
+                  <span id="stage-num" class="cap-index">No. 023</span>
+                  <span id="stage-date" class="stage-date"></span>
+                </div>
+                <h4 id="stage-title" class="stage-title"></h4>
+                <p id="stage-summary" class="stage-summary"></p>
+                <a id="stage-link" class="ed-link" href="#" target="_blank" rel="noopener" data-i18n="readRecap">阅读图文回顾 →</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERLUDE: Tactile Walnut AR Coaster Plate -->
+    <section class="interlude-section">
+      <div class="wrap">
+        <div class="interlude-grid">
+          <div class="coaster-stage">
+            <div class="coaster-ring" aria-hidden="true"></div>
+            <button id="coaster-spin-btn" class="coaster-disk" type="button" aria-label="Rotate coaster">
+              <img src="./assets/merch/coaster.jpg" alt="青松胡桃木镶金 AR 纪念杯垫" />
+            </button>
+            <p class="coaster-hint" data-i18n="coasterHint">轻点或悬停，转动杯垫</p>
+          </div>
+
+          <div class="interlude-copy">
+            <p class="mono-kicker" data-i18n="interludeKicker">EXHIBITION OBJECT · 实体与数字的交界</p>
+            <h2 class="interlude-title" data-i18n="interludeTitle">把二十四场纽约相聚，<br />刻进一枚胡桃木杯垫里。</h2>
+            <p class="interlude-desc" data-i18n="interludeDesc">北美胡桃木外框镶嵌深松绿珐琅与金线雪花松纹。无需下载任何 App，用手机镜头对准杯垫轻轻旋转，二十四场音乐会与游园画册便会在掌间依次翻页。</p>
+            <div class="interlude-actions">
+              <a class="ed-link is-pine" href="https://pinease-coaster.vercel.app/" target="_blank" rel="noopener" data-i18n="arCameraCta">打开手机 AR 扫杯垫 →</a>
+              <a class="ed-link" href="https://pinease-coaster.vercel.app/demo.html" target="_blank" rel="noopener" data-i18n="arPreviewCta">桌面端互动预览 →</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 1. Upcoming Event (On Sale) -->
-    <section id="upcoming" class="section">
-      <div class="container">
-        <header class="sec-head">
-          <div>
-            <p class="sec-kicker is-live"><span class="live-dot" aria-hidden="true"></span><span data-i18n="upcomingKicker">ON SALE NOW · 正在售票</span></p>
-            <h2 class="sec-title" data-i18n="upcomingHeading">正在售票的活动</h2>
-          </div>
-          <p class="sec-note" data-i18n="upcomingNote">所有票务收入均用于支付教堂场馆、演奏家与现场制作成本，向公众开放低门槛高质量的艺术现场。</p>
-        </header>
-
-        <article id="upcoming-mount" class="upcoming-sheet grain"></article>
-      </div>
-    </section>
-
-    <!-- 2. Past Events Archive -->
-    <section id="archive" class="section section-paper">
-      <div class="container">
-        <header class="sec-head">
-          <div>
-            <p class="sec-kicker" data-i18n="archiveKicker">ARCHIVE · PINEASE001 — 023</p>
-            <h2 class="sec-title" data-i18n="archiveHeading">以往活动画册</h2>
-          </div>
-          <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Event category"></div>
-        </header>
-
-        <div id="events-grid" class="events-grid"></div>
-
-        <div class="archive-more">
-          <span id="archive-counter" class="sec-note"></span>
-          <button id="archive-toggle-btn" class="ed-link" type="button"></button>
+    <!-- CHAPTER III: Objects / Brand Lookbook -->
+    <section id="objects" class="objects-section">
+      <div class="wrap">
+        <div class="chapter-bar">
+          <span class="chapter-num">III.</span>
+          <span class="chapter-label" data-i18n="ch3Label">器物志 · 青松品牌周边</span>
+          <span class="chapter-right">OBJECTS &amp; EDITIONS</span>
         </div>
 
-        <aside class="ar-banner grain">
-          <div class="ar-banner-left">
-            <img class="ar-banner-thumb" src="./assets/merch/coaster.jpg" alt="青松纪念杯垫" />
-            <div>
-              <h3 class="ar-banner-title" data-i18n="arBannerTitle">转动青松纪念杯垫，用手机 AR 翻阅全部 24 场相聚</h3>
-              <p class="ar-banner-sub" data-i18n="arBannerSub">无需下载 App · 对准实体或屏幕上的胡桃木青松杯垫即可旋转翻页</p>
-            </div>
-          </div>
-          <div class="ar-banner-actions">
-            <a class="btn-hero-link" href="https://pinease-coaster.vercel.app/demo.html" target="_blank" rel="noopener" data-i18n="arPreviewCta">桌面预览 →</a>
-            <a class="btn-hero-link" href="https://pinease-coaster.vercel.app/" target="_blank" rel="noopener" data-i18n="arCameraCta">打开手机 AR →</a>
-          </div>
-        </aside>
+        <div class="archive-intro">
+          <h2 class="section-display" data-i18n="objectsTitle">留在日常里的松影</h2>
+          <p class="section-aside" data-i18n="objectsAside">以深松绿、温润棉纸与天然原木制作的九件日常器物。不追求喧哗的标志，只愿在翻书、赴约或泡茶的片刻与你相伴。所有净收益全数回馈青松非营利项目。</p>
+        </div>
+
+        <div id="objects-gallery" class="objects-gallery"></div>
+
+        <p id="shop-disclaimer" class="objects-footnote"></p>
       </div>
     </section>
 
-    <!-- 3. Brand Merch Shop -->
-    <section id="shop" class="section">
-      <div class="container">
-        <header class="sec-head">
-          <div>
-            <p class="sec-kicker" data-i18n="shopKicker">OBJECTS · 品牌文创商店</p>
-            <h2 class="sec-title" data-i18n="shopHeading">青松品牌周边</h2>
-          </div>
-          <p class="sec-note" data-i18n="shopNote">以深松绿、棉纸米白与天然胡桃木打造的日常器物。每一件周边的净收益都将回到青松非营利文化项目中。</p>
-        </header>
+    <!-- CHAPTER IV: Colophon, Volunteers & 501(c)(3) Patronage -->
+    <section id="colophon" class="colophon-section">
+      <div class="wrap">
+        <div class="chapter-bar">
+          <span class="chapter-num">IV.</span>
+          <span class="chapter-label" data-i18n="ch4Label">同行与赞助 · 书末记</span>
+          <span class="chapter-right">COLOPHON</span>
+        </div>
 
-        <div id="merch-grid" class="merch-grid"></div>
-        <p id="shop-disclaimer" class="shop-disclaimer"></p>
-      </div>
-    </section>
-
-    <!-- 4. Join Us & Support -->
-    <section id="join" class="section section-paper">
-      <div class="container">
-        <header class="sec-head">
-          <div>
-            <p class="sec-kicker" data-i18n="joinKicker">COMMUNITY · 共创与支持</p>
-            <h2 class="sec-title" data-i18n="joinHeading">加入我们</h2>
-          </div>
-          <p class="sec-note" data-i18n="joinSub">在快节奏的纽约，青松由一群热爱音乐、艺术与公共文化的志愿者共同维系。</p>
-        </header>
-
-        <div class="join-grid">
-          <div>
-            <p class="join-lead" data-i18n="joinLead">无论你是擅长影像记录、平面视觉、音乐会幕后筹备，还是热爱社群传播与跨文化交流，我们都欢迎你加入青松团队。在这里你会结识艺术家、学者与创作者，累积纽约公益项目经验，把真正有温度的现场带给更多人。</p>
-
-            <div id="roles-list" class="roles-list"></div>
-
-            <a class="btn-pine" href="mailto:info@pinease.us?subject=Volunteer%20with%20PINEASE" data-i18n="joinEmailCta">发送简介与简历至 info@pinease.us →</a>
+        <div class="colophon-top">
+          <div class="colophon-manifesto">
+            <h2 class="section-display" data-i18n="joinTitle">在快节奏的纽约，<br />与我们一起守住一间安静的音乐厅。</h2>
+            <p class="colophon-lead" data-i18n="joinLead">青松由一群热爱音乐、影像、设计与公共文化的志愿者共同维系。如果你也想把真正有温度的艺术现场带给这座城市，欢迎写信告诉我们你的故事。</p>
+            <a class="btn-pine" href="mailto:info@pinease.us?subject=Volunteer%20with%20PINEASE" data-i18n="joinEmailCta">致信 info@pinease.us 加入我们 →</a>
           </div>
 
-          <aside class="support-card grain">
-            <h3 class="support-title" data-i18n="supportTitle">支持青松非营利使命</h3>
-            <p class="support-desc" data-i18n="supportDesc">Pinease Association, Inc. 为美国 501(c)(3) 注册非营利组织（EIN 99-3717078），你的每一笔捐赠均依法免税，直接用于纽约教堂与剧院场馆租赁、青年艺术家支持及公益活动开放。</p>
+          <div id="roles-list" class="roles-ledger"></div>
+        </div>
 
-            <div class="donate-links">
-              <a class="ed-link" href="https://www.zeffy.com/en-US/donation-form/donate-to-support-pinease" target="_blank" rel="noopener" data-i18n="donateZeffy">Zeffy 捐赠（零手续费） →</a>
-              <a class="ed-link" href="https://donate.stripe.com/fZe03SgZ43JAfKM6oo" target="_blank" rel="noopener">Stripe →</a>
-              <a class="ed-link" href="https://www.paypal.com/donate/?hosted_button_id=KAAZSPBQTTAD6" target="_blank" rel="noopener">PayPal →</a>
-              <span class="sec-note" style="font-size:12px;">Zelle: info@pinease.us</span>
+        <div class="patronage-band">
+          <div class="patronage-left">
+            <p class="mono-kicker" data-i18n="supportKicker">PATRONAGE · 501(C)(3) TAX-EXEMPT</p>
+            <h3 class="patronage-title" data-i18n="supportTitle">支持青松非营利使命</h3>
+            <p class="patronage-desc" data-i18n="supportDesc">Pinease Association, Inc. 为美国联邦注册 501(c)(3) 非营利组织（EIN 99-3717078）。每一笔免税捐赠都直接用于教堂与剧场租赁、青年音乐家酬劳与低门槛公众票务。</p>
+          </div>
+
+          <div class="patronage-right">
+            <div class="patronage-group">
+              <span class="mono-kicker" data-i18n="donateWays">捐赠通道</span>
+              <div class="inline-links">
+                <a class="ed-link" href="https://www.zeffy.com/en-US/donation-form/donate-to-support-pinease" target="_blank" rel="noopener" data-i18n="donateZeffy">Zeffy（零手续费）→</a>
+                <a class="ed-link" href="https://donate.stripe.com/fZe03SgZ43JAfKM6oo" target="_blank" rel="noopener">Stripe →</a>
+                <a class="ed-link" href="https://www.paypal.com/donate/?hosted_button_id=KAAZSPBQTTAD6" target="_blank" rel="noopener">PayPal →</a>
+                <span class="zelle-note">Zelle: info@pinease.us</span>
+              </div>
             </div>
 
-            <div>
-              <div class="meta-label" data-i18n="followLabel">关注与联系</div>
-              <div class="social-row">
+            <div class="patronage-group">
+              <span class="mono-kicker" data-i18n="followLabel">关注与联系</span>
+              <div class="inline-links">
                 <a class="ed-link" href="https://www.instagram.com/pinease.us/" target="_blank" rel="noopener">Instagram</a>
                 <a class="ed-link" href="https://www.youtube.com/@Pinease-NYC" target="_blank" rel="noopener">YouTube</a>
                 <a class="ed-link" href="https://www.facebook.com/PineaseNYC/" target="_blank" rel="noopener">Facebook</a>
@@ -186,24 +244,27 @@
                 <a class="ed-link" href="mailto:info@pinease.us">info@pinease.us</a>
               </div>
             </div>
-          </aside>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>Pinease Association, Inc. · US 501(c)(3) Nonprofit · EIN 99-3717078 · New York</span>
+    <div class="wrap footer-inner">
+      <div class="footer-mark">
+        <img src="./assets/brand/lockup-cjk-latin-pine.svg" alt="青松 PINEASE" />
+        <span>Pinease Association, Inc. · EIN 99-3717078 · New York</span>
+      </div>
       <span class="footer-credit">© 2026 <a href="https://www.yinyinzhou.com" target="_blank" rel="noopener">Yinyin Zhou</a>. All rights reserved.</span>
     </div>
   </footer>
 
   <!-- Shopping Bag Drawer -->
   <div id="bag-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
-    <aside class="bag-drawer grain">
+    <aside class="bag-drawer">
       <div class="drawer-head">
-        <h3 class="drawer-title" data-i18n="bagTitle">购物袋</h3>
+        <h3 class="drawer-title" data-i18n="bagTitle">所选器物</h3>
         <button id="bag-close-btn" class="close-btn" type="button" aria-label="Close">×</button>
       </div>
       <div id="bag-items" class="bag-items"></div>
@@ -212,15 +273,15 @@
           <span data-i18n="bagSubtotal">小计</span>
           <span id="bag-total-num" class="bag-total-num">$0</span>
         </div>
-        <button id="bag-checkout-btn" class="btn-vermilion" type="button" style="justify-content:center;" data-i18n="bagCheckout">预约下单 / 线下自提 →</button>
+        <button id="bag-checkout-btn" class="btn-vermilion" type="button" data-i18n="bagCheckout">发送预约清单 · 现场自提或邮寄 →</button>
         <p id="bag-checkout-msg" class="checkout-notice"></p>
       </div>
     </aside>
   </div>
 
-  <!-- Product Detail Modal -->
-  <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Product details">
-    <div id="modal-sheet" class="modal-sheet grain"></div>
+  <!-- Object Detail Modal -->
+  <div id="product-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Object details">
+    <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
   <script src="./js/site.js"></script>
