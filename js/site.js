@@ -2,10 +2,12 @@
   var state = {
     lang: 'zh',
     events: [],
+    pastFiltered: [],
     merch: [],
     merchMeta: {},
     filter: 'all',
-    activeIndexId: null,
+    galleryView: 'corridor', // 'corridor' | 'grid'
+    lbIndex: -1,
     variantIdx: {},
     bag: [],
     coasterAngle: 0,
@@ -20,36 +22,34 @@
     zh: {
       pageTitle: '青松 PINEASE · 纽约文化与音乐非营利平台',
       navUpcoming: '正在售票',
-      navArchive: '往期相聚',
-      navShop: '器物志',
-      navJoin: '同行',
+      navArchive: '往期画廊',
+      navShop: '品牌周边',
+      navJoin: '加入我们',
       bagLabel: '袋',
-      coverIssue: '纽约 · 第 024 期 · 2026 冬',
-      verticalNote: '青松音乐季 · 纽约',
-      coverTitleHtml: '松下相逢，<br />闻声见暖。',
-      coverSub: 'Community · Culture · Connection',
-      coverEssay: '扎根纽约的 501(c)(3) 非营利文化与现场音乐平台。以室内乐、艺术对谈与节庆游园，将东方的从容底蕴安放进曼哈顿的教堂与剧场，让每一次离线相聚留有余温。',
-      coverPrimary: '冬日颂歌 · 正在售票 →',
-      coverSecondary: '翻阅二十四场相聚',
-      plateSeal: '正在售票',
-      coverCaption: '曼哈顿西村圣约翰教堂 · 青松室内乐现场',
+      heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
+      heroTitle: '松下相逢，闻声见暖。',
+      heroSub: '扎根纽约的非营利文化与现场音乐平台 — 以室内乐、艺术对谈与传统游园，联结东方底蕴与曼哈顿的夜晚。',
+      heroTicketCta: '冬日颂歌 · 正在售票 →',
+      videoPause: '暂停画面',
+      videoPlay: '播放画面',
+      heroScrollCta: '浏览画廊 ↓',
       ch1Label: '正在售票 · 当季音乐会节目单',
-      ch2Label: '往期相聚 · 纽约画册',
-      archiveTitle: '二十三场已经落幕的夜晚',
-      archiveAside: '从卡内基音乐厅旁的沙龙、西村古老教堂的弦乐夜，到哈德逊河畔的中秋与端午游园。每一张底片，都是一次离线相逢的见证。',
-      indexTitle: '完整演出编年目录',
-      indexHint: '移动光标至任意一场即可显影现场底片，点击阅读完整回顾。',
-      readRecap: '阅读图文回顾 →',
+      ch2Label: '往期画廊 · 纽约二十三场相聚',
+      archiveTitle: '往期活动画廊',
+      archiveAside: '按时间顺序等高陈列的二十三场现场记忆。左右拖动、滚轮滑行或点击年份刻度漫步展墙，点击任意一幅开启全屏画册。',
+      viewCorridor: '长廊',
+      viewGrid: '网格',
+      readRecap: '阅读完整回顾 →',
       coasterHint: '轻点转动杯垫 · 每次旋转 45°',
       interludeKicker: 'EXHIBITION OBJECT · 实体与数字的交界',
       interludeTitleHtml: '把二十四场纽约相聚，<br />刻进一枚胡桃木杯垫里。',
       interludeDesc: '北美胡桃木外框镶嵌深松绿珐琅与金线雪花松纹。无需下载任何 App，用手机镜头对准杯垫轻轻旋转，二十四场音乐会与游园画册便会在掌间依次翻页。',
       arCameraCta: '打开手机 AR 扫杯垫 →',
       arPreviewCta: '桌面端互动预览 →',
-      ch3Label: '器物志 · 青松品牌周边',
+      ch3Label: '品牌周边 · 青松器物',
       objectsTitle: '留在日常里的松影',
-      objectsAside: '以深松绿、温润棉纸与天然原木制作的九件日常器物。不追求喧哗的标志，只愿在翻书、赴约或泡茶的片刻与你相伴。所有净收益全数回馈青松非营利项目。',
-      ch4Label: '同行与赞助 · 书末记',
+      objectsAside: '以深松绿、温润棉纸与天然原木打造的九件日常器物。所有周边净收益全数回馈青松 501(c)(3) 非营利文化与音乐项目。',
+      ch4Label: '加入我们与赞助 · 书末记',
       joinTitleHtml: '在快节奏的纽约，<br />与我们一起守住一间安静的音乐厅。',
       joinLead: '青松由一群热爱音乐、影像、设计与公共文化的志愿者共同维系。如果你也想把真正有温度的艺术现场带给这座城市，欢迎写信告诉我们你的故事。',
       joinEmailCta: '致信 info@pinease.us 加入我们 →',
@@ -62,7 +62,7 @@
       bagTitle: '所选器物',
       bagSubtotal: '小计',
       bagCheckout: '发送预约清单 · 现场自提或邮寄 →',
-      bagEmpty: '袋中尚空，不妨从器物志中挑选一件带走。',
+      bagEmpty: '袋中尚空，不妨从周边器物中挑选一件带走。',
       checkoutPrompt: '当前为官网样品预览；点击结账将生成预约邮件（支持音乐会现场自提或纽约邮寄）。',
       keyArtists: '演奏阵容',
       keyTime: '演出时间',
@@ -78,35 +78,33 @@
     en: {
       pageTitle: 'PINEASE · New York Cultural & Music Nonprofit',
       navUpcoming: 'Playbill',
-      navArchive: 'Archive',
-      navShop: 'Objects',
-      navJoin: 'Colophon',
+      navArchive: 'Gallery',
+      navShop: 'Shop',
+      navJoin: 'Join Us',
       bagLabel: 'Bag',
-      coverIssue: 'New York · Issue 024 · Winter 2026',
-      verticalNote: 'NEW YORK · 501(C)(3)',
-      coverTitleHtml: 'Where music gathers<br />a quiet room in New York.',
-      coverSub: '松下相逢 · 闻声见暖',
-      coverEssay: 'A New York 501(c)(3) nonprofit cultural and live-music platform placing chamber recitals, salons, and seasonal fairs inside Manhattan sanctuaries and theaters—built for unhurried, in-person connection.',
-      coverPrimary: 'Songs of Winter · Tickets →',
-      coverSecondary: 'Browse 24 gatherings',
-      plateSeal: 'On Sale',
-      coverCaption: "Chamber Recital · Saint John's in the Village, Manhattan",
+      heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
+      heroTitle: 'Where music gathers a quiet room in New York.',
+      heroSub: 'A New York nonprofit platform for chamber concerts, salons, and seasonal gatherings—bridging heritage with the living rhythm of the city.',
+      heroTicketCta: 'Songs of Winter · Tickets →',
+      videoPause: 'Pause Reel',
+      videoPlay: 'Play Reel',
+      heroScrollCta: 'Explore Gallery ↓',
       ch1Label: 'On Sale Now · Seasonal Playbill',
-      ch2Label: 'Past Gatherings · Archival Monograph',
-      archiveTitle: 'Twenty-three evenings, already held',
-      archiveAside: 'From intimate chamber recitals in West Village chapels to cultural fairs along the Hudson—each plate records a room that came together offline.',
-      indexTitle: 'Complete Chronological Index',
-      indexHint: 'Hover any line to surface its archival plate; click to read the full story.',
-      readRecap: 'Read archival story →',
+      ch2Label: 'Archival Gallery · 23 NYC Gatherings',
+      archiveTitle: 'Past Events Gallery',
+      archiveAside: 'Twenty-three evenings hung level along a chronological corridor. Drag, scroll, or jump by year—click any frame for full-screen curatorial view.',
+      viewCorridor: 'Corridor',
+      viewGrid: 'Grid',
+      readRecap: 'Read full story →',
       coasterHint: 'Click to turn · 45° per step',
       interludeKicker: 'EXHIBITION OBJECT · PRINT MEETS WEBAR',
       interludeTitleHtml: 'Twenty-four New York evenings,<br />inlaid into one walnut coaster.',
       interludeDesc: 'American walnut framed around deep pine enamel and gold filigree. Point any mobile camera at the coaster—no app needed—and rotate it gently to turn through all 24 gatherings.',
       arCameraCta: 'Launch Mobile AR →',
       arPreviewCta: 'Desktop interactive preview →',
-      ch3Label: 'Objects & Editions · Brand Shop',
+      ch3Label: 'Brand Merchandise · Objects & Editions',
       objectsTitle: 'Quiet objects for daily rituals',
-      objectsAside: 'Nine everyday pieces in deep pine, cotton paper, and solid wood—made to sit quietly beside a score, a teacup, or a paperback. Net proceeds support our 501(c)(3) programs.',
+      objectsAside: 'Nine everyday pieces in deep pine, cotton paper, and solid wood. All net proceeds directly fund our 501(c)(3) cultural and live-music programs.',
       ch4Label: 'Volunteers & Patronage · Colophon',
       joinTitleHtml: 'Help keep a quiet room<br />for live arts in New York.',
       joinLead: 'Pinease is sustained by volunteers who care deeply about chamber music, visual craft, film, and civic hospitality. Write to us if you would like to shape our next season.',
@@ -136,34 +134,10 @@
   };
 
   var ROLES = [
-    {
-      num: '01',
-      zh: '摄影摄像与剪辑',
-      en: 'Photography & Film',
-      descZh: '记录音乐会与沙龙现场光影，沉淀画册级静帧与回顾短片。',
-      descEn: 'Capture chamber recitals and salons on stills and motion.',
-    },
-    {
-      num: '02',
-      zh: '演出制作与现场统筹',
-      en: 'Concert Production',
-      descZh: '协助教堂场馆对接、舞台流程、艺术家接待与观众入场体验。',
-      descEn: 'Coordinate venues, stage flow, artist hospitality, and front-of-house.',
-    },
-    {
-      num: '03',
-      zh: '平面与器物设计',
-      en: 'Print & Object Design',
-      descZh: '参与海报、节目单、纸本画册、品牌周边与交互网页设计。',
-      descEn: 'Shape posters, playbills, brand objects, and editorial web craft.',
-    },
-    {
-      num: '04',
-      zh: '双语编辑与社群合作',
-      en: 'Editorial & Outreach',
-      descZh: '撰写双语乐评、人物专访，维护公众号、Instagram 与城市伙伴。',
-      descEn: 'Author bilingual notes, artist interviews, and community partnerships.',
-    },
+    { num: '01', zh: '摄影摄像与剪辑', en: 'Photography & Film', descZh: '记录音乐会与沙龙现场光影，沉淀画册级静帧与回顾短片。', descEn: 'Capture chamber recitals and salons on stills and motion.' },
+    { num: '02', zh: '演出制作与现场统筹', en: 'Concert Production', descZh: '协助教堂场馆对接、舞台流程、艺术家接待与观众入场体验。', descEn: 'Coordinate venues, stage flow, artist hospitality, and front-of-house.' },
+    { num: '03', zh: '平面与器物设计', en: 'Print & Object Design', descZh: '参与海报、节目单、纸本画册、品牌周边与交互网页设计。', descEn: 'Shape posters, playbills, brand objects, and editorial web craft.' },
+    { num: '04', zh: '双语编辑与社群合作', en: 'Editorial & Outreach', descZh: '撰写双语乐评、人物专访，维护公众号、Instagram 与城市伙伴。', descEn: 'Author bilingual notes, artist interviews, and community partnerships.' },
   ];
 
   var FILTERS = [
@@ -177,6 +151,10 @@
     return (I18N[state.lang] && I18N[state.lang][key]) || key;
   }
 
+  function pad2(n) {
+    return n < 10 ? '0' + n : String(n);
+  }
+
   function formatDate(iso, isZh) {
     var m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return iso || '';
@@ -185,9 +163,9 @@
     return months[Math.max(0, Math.min(11, parseInt(m[2], 10) - 1))] + ' ' + parseInt(m[3], 10) + ', ' + m[1];
   }
 
-  function formatShortDate(iso) {
-    var m = String(iso || '').match(/^(\d{4})-(\d{2})/);
-    return m ? m[1] + '.' + m[2] : (iso || '');
+  function getYear(iso) {
+    var m = String(iso || '').match(/^(\d{4})/);
+    return m ? m[1] : '';
   }
 
   function classifyEvent(e) {
@@ -200,6 +178,32 @@
   function saveBag() {
     try { localStorage.setItem('pinease_site_bag', JSON.stringify(state.bag)); } catch (e) {}
   }
+
+  // Header transparent over full-bleed Hero -> cotton paper after scrolling past hero
+  var siteHeader = document.getElementById('site-header');
+  var heroEl = document.getElementById('hero');
+  function syncHeaderTheme() {
+    var threshold = Math.max(200, (heroEl ? heroEl.offsetHeight : 600) - 86);
+    siteHeader.classList.toggle('is-over-hero', window.scrollY < threshold);
+  }
+  window.addEventListener('scroll', syncHeaderTheme, { passive: true });
+  window.addEventListener('resize', syncHeaderTheme);
+  syncHeaderTheme();
+
+  // Video Play/Pause subtle control
+  var heroVideo = document.getElementById('hero-video');
+  var videoToggleBtn = document.getElementById('video-toggle-btn');
+  function syncVideoLabel() {
+    videoToggleBtn.textContent = heroVideo.paused ? t('videoPlay') : t('videoPause');
+  }
+  videoToggleBtn.onclick = function () {
+    if (heroVideo.paused) {
+      heroVideo.play().catch(function () {});
+    } else {
+      heroVideo.pause();
+    }
+    syncVideoLabel();
+  };
 
   function applyStaticI18n() {
     var isZh = state.lang === 'zh';
@@ -217,6 +221,7 @@
         nodes[i].textContent = I18N[state.lang][k];
       }
     }
+    syncVideoLabel();
 
     var rolesEl = document.getElementById('roles-list');
     rolesEl.innerHTML = ROLES.map(function (r) {
@@ -274,101 +279,231 @@
       '</div>';
   }
 
-  function updateStage(e) {
-    if (!e) return;
-    state.activeIndexId = e.id;
+  /* =====================================================
+     HORIZONTAL CORRIDOR GALLERY + ALIGNED 3-COL GRID + LIGHTBOX
+     ===================================================== */
+  var trackEl = document.getElementById('corridor-track');
+  var progressFill = document.getElementById('hud-progress-fill');
+  var hudCounter = document.getElementById('hud-counter');
+  var didDrag = false;
+
+  function syncCorridorHud() {
+    var total = state.pastFiltered.length;
+    if (!total) return;
+    var maxScroll = Math.max(1, trackEl.scrollWidth - trackEl.clientWidth);
+    var ratio = Math.max(0, Math.min(1, trackEl.scrollLeft / maxScroll));
+    progressFill.style.width = Math.max(8, Math.round(ratio * 100)) + '%';
+
+    // Determine leftmost visible slide index
+    var slides = trackEl.querySelectorAll('.corridor-slide');
+    var activeIdx = 0;
+    var trackLeft = trackEl.getBoundingClientRect().left;
+    var bestDist = Infinity;
+    for (var i = 0; i < slides.length; i++) {
+      var dist = Math.abs(slides[i].getBoundingClientRect().left - trackLeft - 32);
+      if (dist < bestDist) {
+        bestDist = dist;
+        activeIdx = i;
+      }
+    }
+    hudCounter.textContent = pad2(activeIdx + 1) + ' / ' + pad2(total);
+
+    var activeYear = getYear(state.pastFiltered[activeIdx] && state.pastFiltered[activeIdx].date);
+    var yBtns = document.querySelectorAll('.year-btn');
+    for (var y = 0; y < yBtns.length; y++) {
+      yBtns[y].classList.toggle('is-active', yBtns[y].getAttribute('data-year') === activeYear);
+    }
+  }
+
+  trackEl.addEventListener('scroll', syncCorridorHud, { passive: true });
+
+  // Pointer drag scrolling on corridor
+  var isDown = false;
+  var startX = 0;
+  var startScrollLeft = 0;
+  trackEl.addEventListener('mousedown', function (ev) {
+    isDown = true;
+    didDrag = false;
+    startX = ev.pageX;
+    startScrollLeft = trackEl.scrollLeft;
+    trackEl.classList.add('is-dragging');
+  });
+  window.addEventListener('mousemove', function (ev) {
+    if (!isDown) return;
+    var dx = ev.pageX - startX;
+    if (Math.abs(dx) > 5) didDrag = true;
+    trackEl.scrollLeft = startScrollLeft - dx * 1.15;
+  });
+  window.addEventListener('mouseup', function () {
+    if (!isDown) return;
+    isDown = false;
+    trackEl.classList.remove('is-dragging');
+  });
+
+  // Gentle vertical-wheel-to-horizontal glide when hovering corridor (hands back scroll at edges)
+  trackEl.addEventListener('wheel', function (ev) {
+    if (Math.abs(ev.deltaY) <= Math.abs(ev.deltaX)) return;
+    var maxScroll = trackEl.scrollWidth - trackEl.clientWidth;
+    if (maxScroll <= 0) return;
+    var atStart = trackEl.scrollLeft <= 1 && ev.deltaY < 0;
+    var atEnd = trackEl.scrollLeft >= maxScroll - 1 && ev.deltaY > 0;
+    if (!atStart && !atEnd) {
+      ev.preventDefault();
+      trackEl.scrollLeft += ev.deltaY * 1.1;
+    }
+  }, { passive: false });
+
+  document.getElementById('corridor-prev').onclick = function () {
+    trackEl.scrollBy({ left: -Math.min(trackEl.clientWidth * 0.72, 760), behavior: 'smooth' });
+  };
+  document.getElementById('corridor-next').onclick = function () {
+    trackEl.scrollBy({ left: Math.min(trackEl.clientWidth * 0.72, 760), behavior: 'smooth' });
+  };
+
+  function renderGallery() {
     var isZh = state.lang === 'zh';
-    var img = document.getElementById('stage-img');
+    var past = state.events.filter(function (e) { return !(e.upcoming || e.ticketUrl); });
+    state.pastFiltered = state.filter === 'all'
+      ? past
+      : past.filter(function (e) { return classifyEvent(e) === state.filter; });
+
+    // Filter tabs
+    var tabsEl = document.getElementById('filter-tabs');
+    tabsEl.innerHTML = FILTERS.map(function (f) {
+      return '<button class="filter-tab' + (state.filter === f.id ? ' is-active' : '') + '" data-filter="' + f.id + '" type="button">' + (isZh ? f.zh : f.en) + '</button>';
+    }).join('');
+    var fBtns = tabsEl.querySelectorAll('.filter-tab');
+    for (var i = 0; i < fBtns.length; i++) {
+      fBtns[i].onclick = function () {
+        state.filter = this.getAttribute('data-filter');
+        renderGallery();
+        trackEl.scrollTo({ left: 0, behavior: 'smooth' });
+      };
+    }
+
+    // View toggle state
+    var isCorridor = state.galleryView === 'corridor';
+    document.getElementById('corridor-shell').classList.toggle('hidden', !isCorridor);
+    document.getElementById('grid-shell').classList.toggle('hidden', isCorridor);
+    document.getElementById('view-corridor-btn').classList.toggle('is-active', isCorridor);
+    document.getElementById('view-grid-btn').classList.toggle('is-active', !isCorridor);
+
+    function cardMarkup(e, idx, cls) {
+      var title = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
+      var guests = isZh ? (e.guestsZh || e.guests || '') : (e.guests || e.guestsZh || '');
+      var venue = isZh ? (e.venueZh || e.venue || '') : (e.venue || e.venueZh || '');
+      var pos = e.coverPos || '50% 50%';
+      return (
+        '<button class="' + cls + '" data-lb="' + idx + '" data-year="' + getYear(e.date) + '" type="button">' +
+          '<div class="plate-box"><img src="' + e.cover + '" alt="' + title + '" loading="lazy" style="object-position:' + pos + ';" /></div>' +
+          '<div class="plate-meta">' +
+            '<span class="cap-index">No. ' + e.id + '</span>' +
+            '<span class="cap-index">' + formatDate(e.date, isZh) + '</span>' +
+          '</div>' +
+          '<h3 class="plate-title">' + title + '</h3>' +
+          '<p class="plate-sub">' + [guests, venue].filter(Boolean).join(' · ') + '</p>' +
+        '</button>'
+      );
+    }
+
+    // Render Corridor
+    trackEl.innerHTML = state.pastFiltered.map(function (e, idx) {
+      return cardMarkup(e, idx, 'corridor-slide');
+    }).join('');
+
+    // Render Strictly Aligned 3-Column Grid
+    var alignedGrid = document.getElementById('aligned-archive-grid');
+    alignedGrid.innerHTML = state.pastFiltered.map(function (e, idx) {
+      return cardMarkup(e, idx, 'grid-card');
+    }).join('');
+
+    // Year jump buttons
+    var yearsAvailable = {};
+    state.pastFiltered.forEach(function (e) { yearsAvailable[getYear(e.date)] = true; });
+    var yBtns = document.querySelectorAll('.year-btn');
+    for (var y = 0; y < yBtns.length; y++) {
+      var yr = yBtns[y].getAttribute('data-year');
+      yBtns[y].hidden = !yearsAvailable[yr];
+      yBtns[y].onclick = function () {
+        var targetYr = this.getAttribute('data-year');
+        var targetSlide = trackEl.querySelector('.corridor-slide[data-year="' + targetYr + '"]');
+        if (targetSlide) {
+          var pad = parseFloat(getComputedStyle(trackEl).paddingLeft) || 32;
+          trackEl.scrollTo({ left: Math.max(0, targetSlide.offsetLeft - pad), behavior: 'smooth' });
+        }
+      };
+    }
+
+    // Bind lightbox openers
+    var openers = document.querySelectorAll('[data-lb]');
+    for (var o = 0; o < openers.length; o++) {
+      openers[o].onclick = function () {
+        if (didDrag) { didDrag = false; return; }
+        openLightbox(parseInt(this.getAttribute('data-lb'), 10));
+      };
+    }
+
+    syncCorridorHud();
+  }
+
+  document.getElementById('view-corridor-btn').onclick = function () {
+    state.galleryView = 'corridor';
+    renderGallery();
+  };
+  document.getElementById('view-grid-btn').onclick = function () {
+    state.galleryView = 'grid';
+    renderGallery();
+  };
+
+  // Curatorial Lightbox
+  var lbEl = document.getElementById('lightbox');
+  function openLightbox(index) {
+    if (!state.pastFiltered.length) return;
+    state.lbIndex = (index + state.pastFiltered.length) % state.pastFiltered.length;
+    var e = state.pastFiltered[state.lbIndex];
+    var isZh = state.lang === 'zh';
+    var title = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
+    var img = document.getElementById('lb-img');
     img.src = e.cover;
-    img.alt = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
+    img.alt = title;
     img.style.objectPosition = e.coverPos || '50% 50%';
-    document.getElementById('stage-num').textContent = 'No. ' + e.id;
-    document.getElementById('stage-date').textContent = formatDate(e.date, isZh);
-    document.getElementById('stage-title').textContent = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
-    document.getElementById('stage-summary').textContent = isZh ? (e.summaryZh || e.guestsZh || '') : (e.summary || e.guests || '');
-    var link = document.getElementById('stage-link');
+    document.getElementById('lb-counter').textContent = pad2(state.lbIndex + 1) + ' / ' + pad2(state.pastFiltered.length);
+    document.getElementById('lb-issue').textContent = 'PINEASE' + e.id;
+    document.getElementById('lb-date').textContent = formatDate(e.date, isZh);
+    document.getElementById('lb-title').textContent = title;
+    document.getElementById('lb-guests').textContent = isZh ? (e.guestsZh || e.guests || '') : (e.guests || e.guestsZh || '');
+    document.getElementById('lb-summary').textContent = isZh ? (e.summaryZh || '') : (e.summary || '');
+    document.getElementById('lb-venue').textContent = isZh ? (e.venueZh || e.venue || '') : (e.venue || e.venueZh || '');
+    var link = document.getElementById('lb-link');
     if (e.url) {
       link.href = e.url;
       link.classList.remove('hidden');
     } else {
       link.classList.add('hidden');
     }
-
-    var rows = document.querySelectorAll('.index-row');
-    for (var i = 0; i < rows.length; i++) {
-      rows[i].classList.toggle('is-active', rows[i].getAttribute('data-eid') === e.id);
-    }
+    lbEl.classList.remove('hidden');
   }
 
-  function renderArchive() {
-    var isZh = state.lang === 'zh';
-    var past = state.events.filter(function (e) { return !(e.upcoming || e.ticketUrl); });
-
-    // 1. Curated 6 Asymmetric Gallery Spreads
-    var spreadsEl = document.getElementById('curated-spreads');
-    var featured = past.slice(0, 6);
-    spreadsEl.innerHTML = featured.map(function (e, idx) {
-      var title = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
-      var guests = isZh ? (e.guestsZh || e.guests) : (e.guests || e.guestsZh);
-      var venue = isZh ? (e.venueZh || e.venue) : (e.venue || e.venueZh);
-      var pos = e.coverPos || '50% 50%';
-      return (
-        '<a class="spread-item slot-' + idx + '" href="' + (e.url || '#archive') + '" target="_blank" rel="noopener">' +
-          '<div class="spread-frame"><img src="' + e.cover + '" alt="' + title + '" loading="lazy" style="object-position:' + pos + ';" /></div>' +
-          '<div class="spread-meta">' +
-            '<span class="cap-index">No. ' + e.id + '</span>' +
-            '<span class="cap-index">' + formatDate(e.date, isZh) + '</span>' +
-          '</div>' +
-          '<h3 class="spread-title">' + title + '</h3>' +
-          '<p class="spread-sub">' + [guests, venue].filter(Boolean).join(' · ') + '</p>' +
-        '</a>'
-      );
-    }).join('');
-
-    // 2. Filter Tabs
-    var tabsEl = document.getElementById('filter-tabs');
-    tabsEl.innerHTML = FILTERS.map(function (f) {
-      return '<button class="filter-tab' + (state.filter === f.id ? ' is-active' : '') + '" data-filter="' + f.id + '" type="button">' + (isZh ? f.zh : f.en) + '</button>';
-    }).join('');
-    var btns = tabsEl.querySelectorAll('.filter-tab');
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].onclick = function () {
-        state.filter = this.getAttribute('data-filter');
-        state.activeIndexId = null;
-        renderArchive();
-      };
-    }
-
-    // 3. Complete Chronological Index
-    var filtered = state.filter === 'all' ? past : past.filter(function (e) { return classifyEvent(e) === state.filter; });
-    var rowsEl = document.getElementById('index-rows');
-    rowsEl.innerHTML = filtered.map(function (e) {
-      var title = isZh ? (e.titleZh || e.title) : (e.title || e.titleZh);
-      var guests = isZh ? (e.guestsZh || e.guests || '') : (e.guests || e.guestsZh || '');
-      return (
-        '<a class="index-row" data-eid="' + e.id + '" href="' + (e.url || '#') + '" target="_blank" rel="noopener">' +
-          '<span class="idx-num">' + e.id + '</span>' +
-          '<span class="idx-title">' + title + '</span>' +
-          '<span class="idx-guests">' + guests + '</span>' +
-          '<span class="idx-date">' + formatShortDate(e.date) + '</span>' +
-        '</a>'
-      );
-    }).join('');
-
-    var rowNodes = rowsEl.querySelectorAll('.index-row');
-    for (var r = 0; r < rowNodes.length; r++) {
-      rowNodes[r].onmouseenter = function () {
-        var eid = this.getAttribute('data-eid');
-        var found = filtered.find(function (ev) { return ev.id === eid; });
-        if (found) updateStage(found);
-      };
-      rowNodes[r].onfocus = rowNodes[r].onmouseenter;
-    }
-
-    var current = filtered.find(function (ev) { return ev.id === state.activeIndexId; }) || filtered[0];
-    if (current) updateStage(current);
+  function closeLightbox() {
+    lbEl.classList.add('hidden');
+    state.lbIndex = -1;
   }
 
+  document.getElementById('lb-close').onclick = closeLightbox;
+  document.getElementById('lb-prev').onclick = function () { openLightbox(state.lbIndex - 1); };
+  document.getElementById('lb-next').onclick = function () { openLightbox(state.lbIndex + 1); };
+  lbEl.onclick = function (ev) { if (ev.target === lbEl) closeLightbox(); };
+
+  window.addEventListener('keydown', function (ev) {
+    if (lbEl.classList.contains('hidden')) return;
+    if (ev.key === 'Escape') closeLightbox();
+    if (ev.key === 'ArrowLeft') openLightbox(state.lbIndex - 1);
+    if (ev.key === 'ArrowRight') openLightbox(state.lbIndex + 1);
+  });
+
+  /* =====================================================
+     STRICTLY ALIGNED 3x3 BRAND OBJECTS SHOP + BAG
+     ===================================================== */
   function addToBag(itemId, vIdx) {
     var item = state.merch.find(function (m) { return m.id === itemId; });
     if (!item) return;
@@ -397,8 +532,8 @@
 
   function renderObjects() {
     var isZh = state.lang === 'zh';
-    var gallery = document.getElementById('objects-gallery');
-    gallery.innerHTML = state.merch.map(function (item, idx) {
+    var grid = document.getElementById('objects-grid');
+    grid.innerHTML = state.merch.map(function (item) {
       var vIdx = state.variantIdx[item.id] || 0;
       var activeVar = (item.variants && item.variants[vIdx]) || { image: item.image };
       var name = isZh ? item.nameZh : item.nameEn;
@@ -413,7 +548,7 @@
       }
 
       return (
-        '<article class="obj-item obj-' + idx + '">' +
+        '<article class="obj-item">' +
           '<button class="obj-plate" data-open="' + item.id + '" type="button">' +
             '<img src="' + (activeVar.image || item.image) + '" alt="' + name + '" loading="lazy" />' +
           '</button>' +
@@ -432,7 +567,7 @@
       );
     }).join('');
 
-    var vBtns = gallery.querySelectorAll('.var-btn');
+    var vBtns = grid.querySelectorAll('.var-btn');
     for (var i = 0; i < vBtns.length; i++) {
       vBtns[i].onclick = function () {
         state.variantIdx[this.getAttribute('data-item')] = parseInt(this.getAttribute('data-v'), 10);
@@ -440,7 +575,7 @@
       };
     }
 
-    var addBtns = gallery.querySelectorAll('[data-add]');
+    var addBtns = grid.querySelectorAll('[data-add]');
     for (var j = 0; j < addBtns.length; j++) {
       addBtns[j].onclick = function () {
         var id = this.getAttribute('data-add');
@@ -455,7 +590,7 @@
       };
     }
 
-    var openBtns = gallery.querySelectorAll('[data-open]');
+    var openBtns = grid.querySelectorAll('[data-open]');
     for (var k = 0; k < openBtns.length; k++) {
       openBtns[k].onclick = function () { openObjectModal(this.getAttribute('data-open')); };
     }
@@ -565,7 +700,7 @@
   function renderAll() {
     applyStaticI18n();
     renderPlaybill();
-    renderArchive();
+    renderGallery();
     renderObjects();
     renderBag();
   }

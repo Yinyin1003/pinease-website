@@ -11,11 +11,12 @@
   <link rel="stylesheet" href="./css/site.css" />
 </head>
 <body class="is-zh">
-  <!-- Paper Running Header -->
-  <header class="site-header">
+  <!-- Transparent-over-Hero -> Cotton Paper Sticky Header -->
+  <header id="site-header" class="site-header is-over-hero">
     <div class="wrap header-inner">
       <a class="brand-link" href="#top" aria-label="青松 PINEASE">
-        <img class="brand-logo" src="./assets/brand/lockup-full-pine.svg" alt="青松 PINEASE" />
+        <img class="brand-logo logo-light" src="./assets/brand/lockup-full-cream.svg" alt="青松 PINEASE" />
+        <img class="brand-logo logo-dark" src="./assets/brand/lockup-full-pine.svg" alt="青松 PINEASE" />
       </a>
 
       <nav class="site-nav" aria-label="Primary">
@@ -23,9 +24,9 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="navUpcoming">正在售票</span>
         </a>
-        <a class="nav-link" href="#archive" data-i18n="navArchive">往期相聚</a>
-        <a class="nav-link" href="#objects" data-i18n="navShop">器物志</a>
-        <a class="nav-link" href="#colophon" data-i18n="navJoin">同行</a>
+        <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
+        <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+        <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
       </nav>
 
       <div class="header-tools">
@@ -41,54 +42,53 @@
 
     <nav id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile navigation">
       <a class="nav-link" href="#playbill"><span class="live-dot"></span><span data-i18n="navUpcoming">正在售票</span></a>
-      <a class="nav-link" href="#archive" data-i18n="navArchive">往期相聚</a>
-      <a class="nav-link" href="#objects" data-i18n="navShop">器物志</a>
-      <a class="nav-link" href="#colophon" data-i18n="navJoin">同行</a>
+      <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
+      <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+      <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
     </nav>
   </header>
 
   <main id="top">
-    <!-- COVER SPREAD: Paper Monograph Opening -->
-    <section class="cover-spread">
-      <div class="wrap">
-        <div class="cover-folio">
-          <span data-i18n="coverIssue">纽约 · 第 024 期 · 2026 冬</span>
-          <span class="folio-rule" aria-hidden="true"></span>
-          <span>PINEASE · NEW YORK · 501(C)(3)</span>
-        </div>
+    <!-- FULL-BLEED CINEMA VIDEO HERO (100svh) -->
+    <section id="hero" class="cinema-hero">
+      <video
+        id="hero-video"
+        class="cinema-video"
+        src="./assets/hero-reel.mp4"
+        poster="./assets/hero-poster.jpg"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+      ></video>
+      <div class="cinema-scrim" aria-hidden="true"></div>
 
-        <div class="cover-grid">
-          <!-- Left Editorial Column -->
-          <div class="cover-left">
-            <aside class="vertical-note" aria-hidden="true" data-i18n="verticalNote">青松音乐季 · 纽约</aside>
-
-            <div class="cover-copy">
-              <h1 class="cover-title" data-i18n="coverTitle">松下相逢，<br />闻声见暖。</h1>
-              <p class="cover-sub" data-i18n="coverSub">Community · Culture · Connection</p>
-              <p class="cover-essay" data-i18n="coverEssay">扎根纽约的非营利文化与现场音乐平台。以室内乐、艺术对谈与节庆游园，将东方的从容底蕴安放进曼哈顿的教堂与剧场，让每一次离线相聚留有余温。</p>
-
-              <div class="cover-links">
-                <a class="ed-link is-vermilion" href="#playbill" data-i18n="coverPrimary">冬日颂歌 · 正在售票 →</a>
-                <a class="ed-link" href="#archive" data-i18n="coverSecondary">翻阅二十四场相聚</a>
-              </div>
-            </div>
+      <div class="wrap cinema-content">
+        <div class="cinema-bottom">
+          <div class="cinema-left">
+            <p class="cinema-kicker" data-i18n="heroKicker">NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024</p>
+            <h1 class="cinema-title" data-i18n="heroTitle">松下相逢，闻声见暖。</h1>
+            <p class="cinema-sub" data-i18n="heroSub">扎根纽约的非营利文化与现场音乐平台 — 以室内乐、艺术对谈与传统游园，联结东方底蕴与曼哈顿的夜晚。</p>
           </div>
 
-          <!-- Right Hanging Plate (Live Sanctuary Chamber Photography — Zero Text Overlay) -->
-          <figure class="cover-plate">
-            <a class="plate-link is-photo" href="#playbill">
-              <img id="cover-poster-img" src="./assets/covers/014.jpg" alt="曼哈顿西村圣约翰教堂 · 青松室内乐现场" />
+          <div class="cinema-right">
+            <a class="cinema-ticket-link" href="#playbill">
+              <span class="live-dot" aria-hidden="true"></span>
+              <span data-i18n="heroTicketCta">冬日颂歌 · 正在售票 →</span>
             </a>
-            <figcaption class="plate-caption">
-              <span class="cap-index">Fig. 01</span>
-              <span id="cover-caption-text" data-i18n="coverCaption">曼哈顿西村圣约翰教堂 · 青松室内乐现场</span>
-            </figcaption>
-          </figure>
+
+            <div class="cinema-controls">
+              <button id="video-toggle-btn" class="cinema-ctrl-btn" type="button" data-i18n="videoPause">暂停画面</button>
+              <span class="cinema-ctrl-sep" aria-hidden="true">·</span>
+              <a class="cinema-ctrl-btn" href="#archive" data-i18n="heroScrollCta">浏览画廊 ↓</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- CHAPTER I: Deep Pine Concert Room (Playbill) -->
+    <!-- CHAPTER I: Deep Pine Concert Room (Upcoming Playbill) -->
     <section id="playbill" class="pine-room">
       <img class="room-watermark" src="./assets/brand/mark-tree-cream-sm.png" alt="" aria-hidden="true" />
       <div class="wrap">
@@ -102,52 +102,58 @@
       </div>
     </section>
 
-    <!-- CHAPTER II: Curatorial Archive (Editorial Spreads + Hover Index) -->
-    <section id="archive" class="archive-section">
+    <!-- CHAPTER II: Horizontal Gallery Corridor (Aligned + Timeline Scrub + Lightbox + Grid Toggle) -->
+    <section id="archive" class="gallery-section">
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">II.</span>
-          <span class="chapter-label" data-i18n="ch2Label">往期相聚 · 纽约画册</span>
+          <span class="chapter-label" data-i18n="ch2Label">往期画廊 · 纽约二十三场相聚</span>
           <span class="chapter-right">PINEASE 001 — 023</span>
         </div>
 
-        <div class="archive-intro">
-          <h2 class="section-display" data-i18n="archiveTitle">二十三场已经落幕的夜晚</h2>
-          <p class="section-aside" data-i18n="archiveAside">从卡内基音乐厅旁的沙龙、西村古老教堂的弦乐夜，到哈德逊河畔的中秋与端午游园。每一张底片，都是一次离线相逢的见证。</p>
-        </div>
+        <div class="gallery-head">
+          <div>
+            <h2 class="section-display" data-i18n="archiveTitle">往期活动画廊</h2>
+            <p class="gallery-lead" data-i18n="archiveAside">按时间顺序等高陈列的二十三场现场记忆。左右拖动或点击年份刻度漫步展墙，点击任意一幅开启全屏画册。</p>
+          </div>
 
-        <!-- Curated 6 Asymmetric Gallery Spreads (no card boxes) -->
-        <div id="curated-spreads" class="curated-spreads"></div>
-
-        <!-- Chronological Playbill Index with Sticky Hover Plate -->
-        <div class="index-block">
-          <div class="index-header">
-            <div>
-              <h3 class="index-title" data-i18n="indexTitle">完整演出编年目录</h3>
-              <p class="index-hint" data-i18n="indexHint">移动光标至任意一场即可显影现场底片，点击阅读完整回顾。</p>
-            </div>
+          <div class="gallery-toolbar">
             <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Event category"></div>
-          </div>
-
-          <div class="index-layout">
-            <div id="index-rows" class="index-rows"></div>
-
-            <aside class="index-stage" aria-live="polite">
-              <div id="stage-frame" class="stage-frame">
-                <div class="stage-plate">
-                  <img id="stage-img" src="./assets/covers/023.jpg" alt="" />
-                </div>
-                <div class="stage-meta">
-                  <span id="stage-num" class="cap-index">No. 023</span>
-                  <span id="stage-date" class="stage-date"></span>
-                </div>
-                <h4 id="stage-title" class="stage-title"></h4>
-                <p id="stage-summary" class="stage-summary"></p>
-                <a id="stage-link" class="ed-link" href="#" target="_blank" rel="noopener" data-i18n="readRecap">阅读图文回顾 →</a>
-              </div>
-            </aside>
+            <div class="view-switch" role="group" aria-label="Gallery view">
+              <button id="view-corridor-btn" class="view-btn is-active" type="button" data-i18n="viewCorridor">长廊</button>
+              <span class="tool-sep" aria-hidden="true">/</span>
+              <button id="view-grid-btn" class="view-btn" type="button" data-i18n="viewGrid">网格</button>
+            </div>
           </div>
         </div>
+      </div>
+
+      <!-- Horizontal Corridor Track (Edge-to-edge full bleed) -->
+      <div id="corridor-shell" class="corridor-shell">
+        <div id="corridor-track" class="corridor-track" tabindex="0" aria-label="Horizontal event gallery"></div>
+
+        <div class="wrap corridor-hud">
+          <div class="hud-years" id="hud-years">
+            <button class="year-btn is-active" data-year="2026" type="button">2026</button>
+            <button class="year-btn" data-year="2025" type="button">2025</button>
+            <button class="year-btn" data-year="2024" type="button">2024</button>
+          </div>
+
+          <div class="hud-progress" aria-hidden="true">
+            <div id="hud-progress-fill" class="hud-progress-fill"></div>
+          </div>
+
+          <div class="hud-nav">
+            <span id="hud-counter" class="hud-counter">01 / 23</span>
+            <button id="corridor-prev" class="hud-arrow" type="button" aria-label="Previous">←</button>
+            <button id="corridor-next" class="hud-arrow" type="button" aria-label="Next">→</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Clean Aligned 3-Column Overview Grid (Toggled via Grid button) -->
+      <div id="grid-shell" class="wrap hidden">
+        <div id="aligned-archive-grid" class="aligned-grid"></div>
       </div>
     </section>
 
@@ -160,7 +166,7 @@
             <button id="coaster-spin-btn" class="coaster-disk" type="button" aria-label="Rotate coaster">
               <img src="./assets/merch/coaster.jpg" alt="青松胡桃木镶金 AR 纪念杯垫" />
             </button>
-            <p class="coaster-hint" data-i18n="coasterHint">轻点或悬停，转动杯垫</p>
+            <p class="coaster-hint" data-i18n="coasterHint">轻点转动杯垫 · 每次旋转 45°</p>
           </div>
 
           <div class="interlude-copy">
@@ -176,22 +182,23 @@
       </div>
     </section>
 
-    <!-- CHAPTER III: Objects / Brand Lookbook -->
+    <!-- CHAPTER III: Clean Aligned 3x3 Brand Objects Shop -->
     <section id="objects" class="objects-section">
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">III.</span>
-          <span class="chapter-label" data-i18n="ch3Label">器物志 · 青松品牌周边</span>
+          <span class="chapter-label" data-i18n="ch3Label">品牌周边 · 青松器物</span>
           <span class="chapter-right">OBJECTS &amp; EDITIONS</span>
         </div>
 
-        <div class="archive-intro">
-          <h2 class="section-display" data-i18n="objectsTitle">留在日常里的松影</h2>
-          <p class="section-aside" data-i18n="objectsAside">以深松绿、温润棉纸与天然原木制作的九件日常器物。不追求喧哗的标志，只愿在翻书、赴约或泡茶的片刻与你相伴。所有净收益全数回馈青松非营利项目。</p>
+        <div class="gallery-head">
+          <div>
+            <h2 class="section-display" data-i18n="objectsTitle">留在日常里的松影</h2>
+            <p class="gallery-lead" data-i18n="objectsAside">以深松绿、温润棉纸与天然原木打造的九件日常器物。所有周边净收益全数回馈青松 501(c)(3) 非营利文化与音乐项目。</p>
+          </div>
         </div>
 
-        <div id="objects-gallery" class="objects-gallery"></div>
-
+        <div id="objects-grid" class="objects-grid"></div>
         <p id="shop-disclaimer" class="objects-footnote"></p>
       </div>
     </section>
@@ -201,7 +208,7 @@
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">IV.</span>
-          <span class="chapter-label" data-i18n="ch4Label">同行与赞助 · 书末记</span>
+          <span class="chapter-label" data-i18n="ch4Label">加入我们与赞助 · 书末记</span>
           <span class="chapter-right">COLOPHON</span>
         </div>
 
@@ -258,6 +265,34 @@
       <span class="footer-credit">© 2026 <a href="https://www.yinyinzhou.com" target="_blank" rel="noopener">Yinyin Zhou</a>. All rights reserved.</span>
     </div>
   </footer>
+
+  <!-- Full-Screen Curatorial Gallery Lightbox -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Gallery lightbox">
+    <div class="lb-bar">
+      <span id="lb-counter" class="lb-counter">01 / 23</span>
+      <button id="lb-close" class="lb-close" type="button" aria-label="Close">×</button>
+    </div>
+    <div class="lb-stage">
+      <button id="lb-prev" class="lb-arrow" type="button" aria-label="Previous">←</button>
+      <div class="lb-frame">
+        <div class="lb-plate"><img id="lb-img" src="" alt="" /></div>
+        <div class="lb-info">
+          <div class="lb-meta">
+            <span id="lb-issue" class="lb-issue"></span>
+            <span id="lb-date" class="lb-date"></span>
+          </div>
+          <h3 id="lb-title" class="lb-title"></h3>
+          <p id="lb-guests" class="lb-guests"></p>
+          <p id="lb-summary" class="lb-summary"></p>
+          <div class="lb-foot">
+            <span id="lb-venue" class="lb-venue"></span>
+            <a id="lb-link" class="ed-link is-cream" href="#" target="_blank" rel="noopener" data-i18n="readRecap">阅读完整回顾 →</a>
+          </div>
+        </div>
+      </div>
+      <button id="lb-next" class="lb-arrow" type="button" aria-label="Next">→</button>
+    </div>
+  </div>
 
   <!-- Shopping Bag Drawer -->
   <div id="bag-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
