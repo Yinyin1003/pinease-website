@@ -1,0 +1,152 @@
+{
+  "currency": "USD",
+  "noteZh": "当前为样品预览参考价；周边净收益全部用于支持青松 501(c)(3) 非营利文化与音乐项目。",
+  "noteEn": "Preview pricing shown. 100% of net proceeds support Pinease's 501(c)(3) nonprofit cultural programs in New York.",
+  "items": [
+    {
+      "id": "ar-coaster",
+      "code": "OBJ · 01",
+      "tagZh": "AR 互动限量",
+      "tagEn": "Interactive AR",
+      "nameZh": "胡桃木镶金 AR 纪念杯垫",
+      "nameEn": "Walnut & Gold Enamel AR Coaster",
+      "price": 28,
+      "image": "./assets/merch/coaster.jpg",
+      "descZh": "北美胡桃木外框镶嵌深松绿珐琅与金线雪花松纹。用手机对准杯垫缓缓旋转，即可通过 WebAR 重温纽约二十四场青松相聚。",
+      "descEn": "Solid walnut rim inlaid with deep pine enamel and fine brass geometry. Point your phone and turn gently to browse 24 Pinease gatherings via WebAR.",
+      "specZh": "直径 95mm · 胡桃木 / 烤漆金属 · 无需下载 App",
+      "specEn": "95mm dia · Walnut & enamel metal · No app required",
+      "arUrl": "https://pinease-coaster.vercel.app/",
+      "variants": [
+        { "labelZh": "单枚收藏版", "labelEn": "Single Edition", "image": "./assets/merch/coaster.jpg" }
+      ]
+    },
+    {
+      "id": "winter-giftbox",
+      "code": "OBJ · 02",
+      "tagZh": "节日典藏",
+      "tagEn": "Collector's Set",
+      "nameZh": "青松冬日文创礼盒",
+      "nameEn": "Pinease Winter Collector's Box",
+      "price": 58,
+      "image": "./assets/merch/giftbox.jpg",
+      "descZh": "内含棉纸精装笔记本、青松签字笔、小青松毛绒挂件、绒面书签夹与贴纸，适合节日赠礼或音乐会纪念收藏。",
+      "descEn": "Includes linen-bound notebook, signature pine pen, festive plush charm, felt bookmark clip, and pine stickers in a keepsake kraft box.",
+      "specZh": "240 × 175 × 55mm · 精装牛皮礼盒五件套",
+      "specEn": "240 × 175 × 55mm · 5-piece keepsake box",
+      "variants": [
+        { "labelZh": "典藏五件套", "labelEn": "5-Piece Box", "image": "./assets/merch/giftbox.jpg" }
+      ]
+    },
+    {
+      "id": "cotton-tee",
+      "code": "OBJ · 03",
+      "nameZh": "重磅纯棉刺绣短袖 T 恤",
+      "nameEn": "Heavyweight Pine Embroidered Tee",
+      "price": 38,
+      "image": "./assets/merch/tee-ivory.jpg",
+      "descZh": "260g 精梳棉廓形版型，左胸极简青松标识刺绣，背部丝印 PINEASE 几何字标，水洗柔软不易变形。",
+      "descEn": "260gsm combed cotton relaxed fit with minimal chest pine embroidery and geometric PINEASE wordmark across the back.",
+      "specZh": "100% 精梳棉 · S / M / L / XL · 象牙白 / 曜石黑",
+      "specEn": "100% combed cotton · S–XL · Ivory / Obsidian",
+      "variants": [
+        { "labelZh": "象牙白 Ivory", "labelEn": "Ivory", "image": "./assets/merch/tee-ivory.jpg" },
+        { "labelZh": "曜石黑 Obsidian", "labelEn": "Obsidian", "image": "./assets/merch/tee-black.jpg" },
+        { "labelZh": "背面字标 Back", "labelEn": "Back Print", "image": "./assets/merch/tee-ivory-back.jpg" }
+      ]
+    },
+    {
+      "id": "foldable-shopper",
+      "code": "OBJ · 04",
+      "nameZh": "满印小青松折叠环保袋",
+      "nameEn": "Foldable Pine-Print Shopper",
+      "price": 22,
+      "image": "./assets/merch/shopper-ivory.jpg",
+      "descZh": "轻盈防泼水织布满印小青松纹样，配撞色织带扣，可轻松折成掌心大小随身收纳，适合日常通勤与看展逛市集。",
+      "descEn": "Lightweight water-resistant nylon patterned with miniature pine motifs and a contrast snap strap that folds into a palm-sized pouch.",
+      "specZh": "展开 38 × 42cm · 收纳 11 × 7cm · 含可拆挂扣",
+      "specEn": "38 × 42cm open · 11 × 7cm folded",
+      "variants": [
+        { "labelZh": "象牙米白 Ivory", "labelEn": "Ivory", "image": "./assets/merch/shopper-ivory.jpg" },
+        { "labelZh": "曜石黑 Black", "labelEn": "Black", "image": "./assets/merch/shopper-black.jpg" }
+      ]
+    },
+    {
+      "id": "twill-cap",
+      "code": "OBJ · 05",
+      "nameZh": "水洗卡其刺绣棒球帽",
+      "nameEn": "Washed Twill Pine Cap",
+      "price": 32,
+      "image": "./assets/merch/cap.jpg",
+      "descZh": "柔软水洗斜纹纯棉软顶帽型，前额深松绿精细小树刺绣，配复古金属调节扣，低调耐看。",
+      "descEn": "Unstructured garment-washed cotton twill dad cap with deep pine embroidery and brushed brass slide buckle.",
+      "specZh": "100% 水洗斜纹棉 · 可调节均码",
+      "specEn": "100% washed cotton twill · Adjustable one size",
+      "variants": [
+        { "labelZh": "燕麦卡其 Oat Khaki", "labelEn": "Oat Khaki", "image": "./assets/merch/cap.jpg" }
+      ]
+    },
+    {
+      "id": "plush-charm",
+      "code": "OBJ · 06",
+      "nameZh": "雪花小青松毛绒挂件",
+      "nameEn": "Snowy Pine Plush Bag Charm",
+      "price": 20,
+      "image": "./assets/merch/plush.jpg",
+      "descZh": "深松绿超柔短绒手工缝制，缀以暖白雪绒波点与微笑刺绣，可挂在帆布包、琴盒或钥匙上陪伴日常。",
+      "descEn": "Soft deep-pine plush charm accented with snowy pom dots and stitched smile—made for totes, instrument cases, and keys.",
+      "specZh": "高约 13cm · 超柔短绒 + 织带挂绳",
+      "specEn": "13cm tall · Soft velour + woven loop",
+      "variants": [
+        { "labelZh": "雪花松绿 Snowy Pine", "labelEn": "Snowy Pine", "image": "./assets/merch/plush.jpg" }
+      ]
+    },
+    {
+      "id": "leather-pouch",
+      "code": "OBJ · 07",
+      "nameZh": "小青松压纹真皮零钱包",
+      "nameEn": "Pine Silhouette Leather Coin Pouch",
+      "price": 26,
+      "image": "./assets/merch/pouch.jpg",
+      "descZh": "以青松标志几何轮廓剪裁头层牛皮，盲压 PINEASE 字标，可收纳耳机、门禁卡、硬币与音乐会纪念票根。",
+      "descEn": "Full-grain leather cut to the signature Pinease silhouette with blind-debossed wordmark—sized for earbuds, metro cards, and concert stubs.",
+      "specZh": "115 × 105mm · 头层牛皮 · 隐形侧拉链",
+      "specEn": "115 × 105mm · Full-grain leather · Concealed zip",
+      "variants": [
+        { "labelZh": "深松绿 Pine", "labelEn": "Pine", "image": "./assets/merch/pouch.jpg" },
+        { "labelZh": "暖沙米 Sand", "labelEn": "Sand", "image": "./assets/merch/pouch.jpg" },
+        { "labelZh": "墨黑 Obsidian", "labelEn": "Obsidian", "image": "./assets/merch/pouch.jpg" }
+      ]
+    },
+    {
+      "id": "wood-clips",
+      "code": "OBJ · 08",
+      "nameZh": "五色原木小青松书签夹（5 枚装）",
+      "nameEn": "Solid Wood Pine Clips (Set of 5)",
+      "price": 16,
+      "image": "./assets/merch/wood-clips.jpg",
+      "descZh": "枫木、樱桃木、胡桃木与炭化黑木五种天然木色手工打磨，适合夹放乐谱、节目单、书信与明信片。",
+      "descEn": "Five hand-finished clips in natural maple, beech, cherry, walnut, and ebonized ash—ideal for sheet music, playbills, and letters.",
+      "specZh": "每套 5 枚 · 天然实木 + 黄铜弹簧",
+      "specEn": "Set of 5 · Natural hardwood + brass spring",
+      "variants": [
+        { "labelZh": "五木色礼袋装", "labelEn": "5-Wood Assortment", "image": "./assets/merch/wood-clips.jpg" }
+      ]
+    },
+    {
+      "id": "bookmark-clip",
+      "code": "OBJ · 09",
+      "nameZh": "绒面小青松金属书签夹（2 枚装）",
+      "nameEn": "Felt & Brass Pine Bookmarks (Pair)",
+      "price": 14,
+      "image": "./assets/merch/bookmark-clip.jpg",
+      "descZh": "深松绿毛毡贴合哑光象牙白金属回形针，轻夹书页不伤纸张，在阅读的间隙留下一抹静谧松影。",
+      "descEn": "Deep pine wool felt paired with matte ivory-coated brass clips that rest gently on pages without creasing cotton stock.",
+      "specZh": "每套 2 枚 · 羊毛毡 + 烤漆黄铜",
+      "specEn": "Set of 2 · Wool felt + coated brass",
+      "variants": [
+        { "labelZh": "双枚纸卡装", "labelEn": "Pair on Card", "image": "./assets/merch/bookmark-clip.jpg" }
+      ]
+    }
+  ]
+}
