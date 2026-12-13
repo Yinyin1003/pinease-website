@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/site.css?v=5" />
+  <link rel="stylesheet" href="./css/site.css?v=6" />
 </head>
 <body class="is-zh">
   <!-- Transparent-over-Hero -> Cotton Paper Sticky Header -->
@@ -26,6 +26,7 @@
         </a>
         <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
         <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+        <a class="nav-link" href="#about" data-i18n="navAbout">关于青松</a>
         <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
       </nav>
 
@@ -44,6 +45,7 @@
       <a class="nav-link" href="#playbill"><span class="live-dot"></span><span data-i18n="navUpcoming">正在售票</span></a>
       <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
       <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+      <a class="nav-link" href="#about" data-i18n="navAbout">关于青松</a>
       <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
     </nav>
   </header>
@@ -72,9 +74,12 @@
           </div>
 
           <div class="cinema-right">
-            <a class="cinema-ticket-link" href="#playbill">
-              <span class="live-dot" aria-hidden="true"></span>
-              <span data-i18n="heroTicketCta">冬日颂歌 · 正在售票 →</span>
+            <a class="ticket-link ticket-link--down" href="#playbill">
+              <span class="ticket-copy">
+                <span class="ticket-kicker" data-i18n="onSale">正在售票</span>
+                <span class="ticket-label" data-i18n="heroTicketCta">冬日颂歌</span>
+              </span>
+              <span class="ticket-stub" aria-hidden="true"><span class="ticket-arrow">↓</span></span>
             </a>
 
             <div class="cinema-controls">
@@ -84,6 +89,59 @@
             </div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="wrap">
+        <div class="about-intro">
+          <div>
+            <p class="mono-kicker" data-i18n="aboutKicker">纽约曼哈顿 · 501(c)(3) 非营利机构</p>
+            <h2 id="about-title" class="section-display" data-i18n="navAbout">关于青松</h2>
+          </div>
+          <div class="about-copy">
+            <p data-i18n="aboutMission">青松是一家扎根纽约曼哈顿的 501(c)(3) 非营利机构。我们举办音乐会、文化对谈和社区活动，促进在美华人移民与学生参与文化交流与社区生活。</p>
+            <p data-i18n="aboutPrograms">我们的教育项目涵盖艺术、音乐、人文、创业与青少年发展。活动属于青松的公益项目，票务收入用于场地、嘉宾交通等必要开支。</p>
+            <div class="about-links">
+              <a class="ed-link" href="https://pinease.us/financial-documents" data-i18n="aboutFinancials">查看 IRS 免税认定函 ↗</a>
+            </div>
+          </div>
+        </div>
+        <details class="about-team">
+          <summary data-i18n="aboutTeam">认识我们的团队</summary>
+          <div class="about-roster">
+            <div>
+              <h3 data-i18n="aboutLeadership">创始团队</h3>
+              <ul>
+                <li><a href="https://pinease.us/profile-marvinli">Marvin Li, Ph.D.</a><span data-i18n="roleExecutive">联合创始人、执行总监</span></li>
+                <li><a href="https://pinease.us/profile-yiguo">Yi Guo, Ph.D.</a><span data-i18n="roleMarketing">联合创始人、市场总监</span></li>
+                <li><a href="https://pinease.us/profile-weijia">Wei Jia, DMA</a><span data-i18n="roleArtistic">联合创始人、艺术总监</span></li>
+                <li><a href="https://pinease.us/profile-yanghu">Yang Hu</a><span data-i18n="roleProgram">联合创始人、项目总监</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="aboutAdvisors">顾问委员会</h3>
+              <ul>
+                <li><a href="https://pinease.us/profile-josephcirnigliaro">Joseph Cirnigliaro, JD</a><span data-i18n="roleStrategy">高级战略顾问</span></li>
+                <li><a href="https://pinease.us/profile-xinyizhang">Xinyi Zhang, MA</a><span data-i18n="roleDance">当代舞蹈顾问</span></li>
+                <li><a href="https://pinease.us/profile-shanrongtuo">Shanrong Tuo, DMA</a><span data-i18n="roleMusic">音乐艺术顾问</span></li>
+                <li><a href="https://pinease.us/profile-jingfanzhang">Jingfan Zhang, MA</a><span data-i18n="rolePr">战略公关顾问</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3 data-i18n="aboutVolunteers">志愿者</h3>
+              <dl class="about-volunteers">
+                <dt data-i18n="teamDesign">设计与创意</dt>
+                <dd>Xijie Xu, Qian Wang, Yinyin Zhou</dd>
+                <dt data-i18n="teamMedia">摄影与媒体</dt>
+                <dd>Jinghong Cui, Gumi Lu</dd>
+                <dt data-i18n="teamEvents">活动支持</dt>
+                <dd>Jiangchen Tu, Menghan Zhang, Lucie Li, Runke Sun, Bruce Li</dd>
+              </dl>
+              <a class="ed-link" href="https://pinease.us/about-us" data-i18n="aboutOriginal">查看旧站团队照片与完整介绍 ↗</a>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -306,7 +364,7 @@
           <span data-i18n="bagSubtotal">小计</span>
           <span id="bag-total-num" class="bag-total-num">$0</span>
         </div>
-        <button id="bag-checkout-btn" class="btn-vermilion" type="button" data-i18n="bagCheckout">发送预约清单 · 现场自提或邮寄 →</button>
+        <button id="bag-checkout-btn" class="btn-pine" type="button" data-i18n="bagCheckout">发送预约清单 · 现场自提或邮寄 →</button>
         <p id="bag-checkout-msg" class="checkout-notice"></p>
       </div>
     </aside>
@@ -317,6 +375,6 @@
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <script src="./js/site.js?v=4"></script>
+  <script src="./js/site.js?v=5"></script>
 </body>
 </html>

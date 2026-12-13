@@ -24,15 +24,36 @@
       navUpcoming: '正在售票',
       navArchive: '往期画廊',
       navShop: '品牌周边',
+      navAbout: '关于青松',
       navJoin: '加入我们',
       bagLabel: '袋',
       heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
       heroTitle: '松下相逢，闻声见暖。',
       heroSub: '扎根纽约的非营利文化与现场音乐平台 — 以室内乐、艺术对谈与传统游园，联结东方底蕴与曼哈顿的夜晚。',
-      heroTicketCta: '冬日颂歌 · 正在售票 →',
+      heroTicketCta: '冬日颂歌',
       videoPause: '暂停画面',
       videoPlay: '播放画面',
       heroScrollCta: '浏览画廊 ↓',
+      aboutKicker: '纽约曼哈顿 · 501(c)(3) 非营利机构',
+      aboutMission: '青松是一家扎根纽约曼哈顿的 501(c)(3) 非营利机构。我们举办音乐会、文化对谈和社区活动，促进在美华人移民与学生参与文化交流与社区生活。',
+      aboutPrograms: '我们的教育项目涵盖艺术、音乐、人文、创业与青少年发展。活动属于青松的公益项目，票务收入用于场地、嘉宾交通等必要开支。',
+      aboutFinancials: '查看 IRS 免税认定函 ↗',
+      aboutTeam: '认识我们的团队',
+      aboutLeadership: '创始团队',
+      aboutAdvisors: '顾问委员会',
+      aboutVolunteers: '志愿者',
+      roleExecutive: '联合创始人、执行总监',
+      roleMarketing: '联合创始人、市场总监',
+      roleArtistic: '联合创始人、艺术总监',
+      roleProgram: '联合创始人、项目总监',
+      roleStrategy: '高级战略顾问',
+      roleDance: '当代舞蹈顾问',
+      roleMusic: '音乐艺术顾问',
+      rolePr: '战略公关顾问',
+      teamDesign: '设计与创意',
+      teamMedia: '摄影与媒体',
+      teamEvents: '活动支持',
+      aboutOriginal: '查看旧站团队照片与完整介绍 ↗',
       ch1Label: '正在售票 · 当季音乐会节目单',
       ch2Label: '往期画廊 · 纽约二十三场相聚',
       archiveTitle: '往期活动画廊',
@@ -80,15 +101,36 @@
       navUpcoming: 'Playbill',
       navArchive: 'Gallery',
       navShop: 'Shop',
+      navAbout: 'About Us',
       navJoin: 'Join Us',
       bagLabel: 'Bag',
       heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
       heroTitle: 'Where music gathers a quiet room in New York.',
       heroSub: 'A New York nonprofit platform for chamber concerts, salons, and seasonal gatherings—bridging heritage with the living rhythm of the city.',
-      heroTicketCta: 'Songs of Winter · Tickets →',
+      heroTicketCta: 'Songs of Winter',
       videoPause: 'Pause Reel',
       videoPlay: 'Play Reel',
       heroScrollCta: 'Explore Gallery ↓',
+      aboutKicker: 'Manhattan, New York · 501(c)(3) nonprofit',
+      aboutMission: 'PINEASE is a 501(c)(3) nonprofit based in Manhattan. We bring people together through concerts, cultural talks, and community events, with a focus on cultural exchange and community participation among Chinese immigrants and students in the United States.',
+      aboutPrograms: 'Our educational programs cover the arts, music, humanities, entrepreneurship, and youth development. Events are part of our charitable work, and ticket proceeds cover essential costs such as venue rental and guest transportation.',
+      aboutFinancials: 'View IRS determination letter ↗',
+      aboutTeam: 'Meet the team',
+      aboutLeadership: 'Leadership',
+      aboutAdvisors: 'Board of Advisors',
+      aboutVolunteers: 'Volunteers',
+      roleExecutive: 'Co-Founder & Executive Director',
+      roleMarketing: 'Co-Founder & Marketing Director',
+      roleArtistic: 'Co-Founder & Artistic Director',
+      roleProgram: 'Co-Founder & Program Director',
+      roleStrategy: 'Senior Strategic Advisor',
+      roleDance: 'Dance Advisor · Contemporary',
+      roleMusic: 'Artistic Advisor · Music',
+      rolePr: 'Strategic Public Relations Advisor',
+      teamDesign: 'Design & Creative',
+      teamMedia: 'Photography & Media',
+      teamEvents: 'Event Support',
+      aboutOriginal: 'Team photos & full bios on the original site ↗',
       ch1Label: 'On Sale Now · Seasonal Playbill',
       ch2Label: 'Archival Gallery · 23 NYC Gatherings',
       archiveTitle: 'Past Events Gallery',
@@ -263,7 +305,7 @@
     var venue = isZh ? e.venueZh : e.venue;
     var price = isZh ? (e.priceZh || '$12 起') : (e.price || '$12 – $18');
     var time = isZh ? (e.timeZh || '') : (e.time || '');
-    var ticketCta = isZh ? '购票 · ' + price + ' →' : 'Reserve Tickets · ' + price + ' →';
+    var ticketCta = isZh ? '购票 · ' + price : 'Reserve Tickets · ' + price;
 
     mount.innerHTML =
       '<figure class="playbill-poster">' +
@@ -283,7 +325,10 @@
           '<div class="ledger-row"><span class="ledger-key">' + t('keyAdmission') + '</span><span class="ledger-val">' + price + '</span></div>' +
         '</div>' +
         '<div class="playbill-actions">' +
-          '<a class="btn-vermilion" href="' + e.ticketUrl + '" target="_blank" rel="noopener">' + ticketCta + '</a>' +
+          '<a class="ticket-link" href="' + e.ticketUrl + '" target="_blank" rel="noopener">' +
+            '<span class="ticket-copy"><span class="ticket-kicker">' + t('onSale') + '</span><span class="ticket-label">' + ticketCta + '</span></span>' +
+            '<span class="ticket-stub" aria-hidden="true"><span class="ticket-arrow">↗</span></span>' +
+          '</a>' +
           (e.url ? '<a class="ed-link is-cream" href="' + e.url + '" target="_blank" rel="noopener">' + t('detailsLink') + '</a>' : '') +
         '</div>' +
       '</div>';
