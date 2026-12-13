@@ -193,17 +193,27 @@
   // Video Play/Pause subtle control
   var heroVideo = document.getElementById('hero-video');
   var videoToggleBtn = document.getElementById('video-toggle-btn');
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   function syncVideoLabel() {
     videoToggleBtn.textContent = heroVideo.paused ? t('videoPlay') : t('videoPause');
   }
+  function playHeroVideo() {
+    heroVideo.play().catch(syncVideoLabel);
+  }
+  heroVideo.addEventListener('play', syncVideoLabel);
+  heroVideo.addEventListener('pause', syncVideoLabel);
+  reduceMotion.addEventListener('change', function (event) {
+    if (event.matches) heroVideo.pause();
+  });
   videoToggleBtn.onclick = function () {
     if (heroVideo.paused) {
-      heroVideo.play().catch(function () {});
+      playHeroVideo();
     } else {
       heroVideo.pause();
     }
-    syncVideoLabel();
   };
+  syncVideoLabel();
+  if (!reduceMotion.matches) playHeroVideo();
 
   function applyStaticI18n() {
     var isZh = state.lang === 'zh';

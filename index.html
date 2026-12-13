@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/site.css?v=4" />
+  <link rel="stylesheet" href="./css/site.css?v=5" />
 </head>
 <body class="is-zh">
   <!-- Transparent-over-Hero -> Cotton Paper Sticky Header -->
@@ -54,13 +54,12 @@
       <video
         id="hero-video"
         class="cinema-video"
-        src="./assets/hero-reel.mp4"
-        poster="./assets/hero-poster.jpg"
-        autoplay
+        src="./assets/hero-reel.mp4?v=2"
+        poster="./assets/hero-poster.jpg?v=2"
         muted
         loop
         playsinline
-        preload="auto"
+        preload="none"
       ></video>
       <div class="cinema-scrim" aria-hidden="true"></div>
 
@@ -79,7 +78,7 @@
             </a>
 
             <div class="cinema-controls">
-              <button id="video-toggle-btn" class="cinema-ctrl-btn" type="button" data-i18n="videoPause">暂停画面</button>
+              <button id="video-toggle-btn" class="cinema-ctrl-btn" type="button">播放画面</button>
               <span class="cinema-ctrl-sep" aria-hidden="true">·</span>
               <a class="cinema-ctrl-btn" href="#archive" data-i18n="heroScrollCta">浏览画廊 ↓</a>
             </div>
@@ -318,6 +317,6 @@
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <script src="./js/site.js?v=3"></script>
+  <script src="./js/site.js?v=4"></script>
 </body>
 </html>
