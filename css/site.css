@@ -466,6 +466,7 @@ body.is-zh .section-display {
 .about-section {
   padding: clamp(44px, 6vw, 80px) 0;
   background: var(--paper);
+  border-top: 1px solid var(--rule);
 }
 
 .about-intro {
