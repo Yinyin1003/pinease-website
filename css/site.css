@@ -190,7 +190,7 @@ body.is-zh .tool-btn { font-family: var(--font-sans-zh); letter-spacing: 0.05em;
   width: 100%;
   height: 100svh;
   min-height: 620px;
-  background: #141916;
+  background: #141916 url('../assets/hero-poster.jpg') center 42% / cover no-repeat;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
