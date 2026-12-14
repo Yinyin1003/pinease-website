@@ -55,8 +55,8 @@
       teamMedia: '摄影与媒体',
       teamEvents: '活动支持',
       aboutOriginal: '查看旧站团队照片与完整介绍 ↗',
-      ch1Label: '正在售票 · 当季音乐会节目单',
-      ch2Label: '过往活动 · 23 场',
+      ch1Label: '日程',
+      ch2Label: '过往活动',
       archiveTitle: '过往活动',
       archiveAside: '共 23 场。左右滑动查看，点击照片可以看大图。',
       viewCorridor: '滑动',
@@ -136,8 +136,8 @@
       teamMedia: 'Photography & Media',
       teamEvents: 'Event Support',
       aboutOriginal: 'Team photos & full bios on the original site ↗',
-      ch1Label: 'On Sale Now · Seasonal Playbill',
-      ch2Label: 'Past Events · 23',
+      ch1Label: 'Calendar',
+      ch2Label: 'Past Events',
       archiveTitle: 'Past Events',
       archiveAside: '23 events. Scroll sideways, or click a photo to see it larger.',
       viewCorridor: 'Scroll',
@@ -313,33 +313,25 @@
     var venue = isZh ? e.venueZh : e.venue;
     var price = isZh ? (e.priceZh || '$12 起') : (e.price || '$12 – $18');
     var time = isZh ? (e.timeZh || '') : (e.time || '');
-    var ticketCta = isZh ? '购票 · ' + price : 'Reserve Tickets · ' + price;
+    var ticketWord = isZh ? '购票' : 'Tickets';
 
     mount.innerHTML =
-      '<figure class="playbill-poster">' +
-        '<img src="' + e.cover + '" alt="' + title + '" />' +
-      '</figure>' +
-      '<div class="playbill-body">' +
-        '<div class="playbill-date-row">' +
-          '<span class="playbill-issue"><span class="live-dot"></span>PINEASE' + e.id + ' · ' + t('onSale') + '</span>' +
-          '<span class="playbill-date">' + formatDate(e.date, isZh) + '</span>' +
+      '<article class="cal-row">' +
+        '<div class="cal-photo">' +
+          '<img src="' + e.cover + '" alt="' + title + '" />' +
         '</div>' +
-        '<h2 class="playbill-title">' + title + '</h2>' +
-        '<p class="playbill-summary">' + summary + '</p>' +
-        '<div class="playbill-ledger">' +
-          '<div class="ledger-row"><span class="ledger-key">' + t('keyArtists') + '</span><span class="ledger-val">' + guests + '</span></div>' +
-          '<div class="ledger-row"><span class="ledger-key">' + t('keyTime') + '</span><span class="ledger-val">' + formatDate(e.date, isZh) + (time ? ' · ' + time : '') + '</span></div>' +
-          '<div class="ledger-row"><span class="ledger-key">' + t('keyVenue') + '</span><span class="ledger-val">' + venue + '</span></div>' +
-          '<div class="ledger-row"><span class="ledger-key">' + t('keyAdmission') + '</span><span class="ledger-val">' + price + '</span></div>' +
+        '<div class="cal-copy">' +
+          '<p class="cal-when">' + formatDate(e.date, isZh) + (time ? ' · ' + time : '') + '</p>' +
+          '<h2 class="cal-title">' + title + '</h2>' +
+          '<p class="cal-venue">' + venue + '</p>' +
+          '<p class="cal-meta">' + [guests, price].filter(Boolean).join(' · ') + '</p>' +
+          '<p class="cal-summary">' + summary + '</p>' +
+          '<div class="cal-actions">' +
+            '<a class="mark-btn" href="' + e.ticketUrl + '" target="_blank" rel="noopener">' + ticketWord + '</a>' +
+            (e.url ? '<a class="ed-link" href="' + e.url + '" target="_blank" rel="noopener">' + t('detailsLink') + '</a>' : '') +
+          '</div>' +
         '</div>' +
-        '<div class="playbill-actions">' +
-          '<a class="ticket-link" href="' + e.ticketUrl + '" target="_blank" rel="noopener">' +
-            '<span class="ticket-copy"><span class="ticket-kicker">' + t('onSale') + '</span><span class="ticket-label">' + ticketCta + '</span></span>' +
-            '<span class="ticket-stub" aria-hidden="true"><span class="ticket-arrow">↗</span></span>' +
-          '</a>' +
-          (e.url ? '<a class="ed-link is-cream" href="' + e.url + '" target="_blank" rel="noopener">' + t('detailsLink') + '</a>' : '') +
-        '</div>' +
-      '</div>';
+      '</article>';
   }
 
   /* =====================================================
