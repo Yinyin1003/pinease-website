@@ -314,6 +314,10 @@
     var price = isZh ? (e.priceZh || '$12 起') : (e.price || '$12 – $18');
     var time = isZh ? (e.timeZh || '') : (e.time || '');
     var ticketWord = isZh ? '购票' : 'Tickets';
+    var headerDate = document.getElementById('header-date');
+    if (headerDate) {
+      headerDate.textContent = formatDate(e.date, isZh) + (isZh ? ' · 纽约' : ' · New York');
+    }
 
     mount.innerHTML =
       '<article class="cal-row">' +
@@ -783,7 +787,8 @@
 
   var mobileDrawer = document.getElementById('mobile-drawer');
   document.getElementById('mobile-menu-btn').onclick = function () {
-    mobileDrawer.classList.toggle('hidden');
+    var closed = mobileDrawer.classList.toggle('hidden');
+    this.setAttribute('aria-expanded', closed ? 'false' : 'true');
   };
   var drawerLinks = mobileDrawer.querySelectorAll('a');
   for (var d = 0; d < drawerLinks.length; d++) {

@@ -8,16 +8,20 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/site.css?v=10" />
+  <link rel="stylesheet" href="./css/site.css?v=11" />
 </head>
 <body class="is-zh">
   <!-- Transparent-over-Hero -> Cotton Paper Sticky Header -->
   <header id="site-header" class="site-header is-over-hero">
     <div class="wrap header-inner">
       <a class="brand-link" href="#top" aria-label="青松 PINEASE">
-        <img class="brand-logo logo-light" src="./assets/brand/lockup-full-cream.svg" alt="青松 PINEASE" />
-        <img class="brand-logo logo-dark" src="./assets/brand/lockup-full-pine.svg" alt="青松 PINEASE" />
+        <span class="brand-name">
+          <span class="brand-zh">青松</span>
+          <span class="brand-en">pinease</span>
+        </span>
       </a>
+
+      <p id="header-date" class="header-date">2026.12.20 · 纽约</p>
 
       <nav class="site-nav" aria-label="Primary">
         <a class="nav-link" href="#playbill">
@@ -38,7 +42,7 @@
           <span data-i18n="bagLabel">袋</span>
           <span id="bag-count" class="bag-count">(0)</span>
         </button>
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu">≡</button>
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Menu" aria-expanded="false">MENU</button>
       </div>
     </div>
 
@@ -99,9 +103,7 @@
       <img class="room-watermark" src="./assets/brand/mark-tree-cream-sm.png" alt="" aria-hidden="true" />
       <div class="wrap">
         <div class="chapter-bar is-dark">
-          <span class="chapter-num">I.</span>
-          <span class="chapter-label" data-i18n="ch1Label">日程</span>
-          <span class="chapter-right">ON SALE NOW</span>
+          <h2 class="chapter-label" data-i18n="ch1Label">日程</h2>
         </div>
 
         <div id="playbill-mount" class="playbill-spread"></div>
@@ -112,14 +114,11 @@
     <section id="archive" class="gallery-section">
       <div class="wrap">
         <div class="chapter-bar">
-          <span class="chapter-num">II.</span>
-          <span class="chapter-label" data-i18n="ch2Label">过往活动</span>
-          <span class="chapter-right">PINEASE 001 — 023</span>
+          <h2 class="chapter-label" data-i18n="ch2Label">过往活动</h2>
         </div>
 
         <div class="gallery-head">
           <div>
-            <h2 class="section-display" data-i18n="archiveTitle">过往活动</h2>
             <p class="gallery-lead" data-i18n="archiveAside">共 23 场。左右滑动查看，点击照片可以看大图。</p>
           </div>
 
@@ -192,14 +191,11 @@
     <section id="objects" class="objects-section">
       <div class="wrap">
         <div class="chapter-bar">
-          <span class="chapter-num">III.</span>
-          <span class="chapter-label" data-i18n="ch3Label">周边</span>
-          <span class="chapter-right">SHOP</span>
+          <h2 class="chapter-label" data-i18n="ch3Label">周边</h2>
         </div>
 
         <div class="gallery-head">
           <div>
-            <h2 class="section-display" data-i18n="objectsTitle">周边</h2>
             <p class="gallery-lead" data-i18n="objectsAside">共九件。去掉成本后，销售收入用于支持青松的活动。</p>
           </div>
         </div>
@@ -266,14 +262,12 @@
     <section id="colophon" class="colophon-section">
       <div class="wrap">
         <div class="chapter-bar">
-          <span class="chapter-num">IV.</span>
-          <span class="chapter-label" data-i18n="ch4Label">加入我们</span>
-          <span class="chapter-right">JOIN</span>
+          <h2 class="chapter-label" data-i18n="ch4Label">加入我们</h2>
         </div>
 
         <div class="colophon-top">
           <div class="colophon-manifesto">
-            <h2 class="section-display" data-i18n="joinTitle">想做志愿者，<br />直接写邮件给我们。</h2>
+            <p class="join-invite" data-i18n="joinTitle">想做志愿者，<br />直接写邮件给我们。</p>
             <p class="colophon-lead" data-i18n="joinLead">目前需要摄影、现场协调、设计和文案。请发邮件到 info@pinease.us。</p>
             <a class="btn-pine" href="mailto:info@pinease.us?subject=Volunteer%20with%20PINEASE" data-i18n="joinEmailCta">发邮件加入</a>
           </div>
@@ -375,6 +369,6 @@
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <script src="./js/site.js?v=9"></script>
+  <script src="./js/site.js?v=10"></script>
 </body>
 </html>
