@@ -1,7 +1,7 @@
 {
   "currency": "USD",
-  "noteZh": "当前为样品预览参考价；周边净收益全部用于支持青松 501(c)(3) 非营利文化与音乐项目。",
-  "noteEn": "Preview pricing shown. 100% of net proceeds support Pinease's 501(c)(3) nonprofit cultural programs in New York.",
+  "noteZh": "现在显示的是预览价格。去掉成本后，销售收入用于支持青松的活动。",
+  "noteEn": "Prices shown are a preview. After costs, sales support Pinease events.",
   "items": [
     {
       "id": "ar-coaster",
@@ -140,7 +140,7 @@
       "nameEn": "Felt & Brass Pine Bookmarks (Pair)",
       "price": 14,
       "image": "./assets/merch/bookmark-clip.jpg",
-      "descZh": "深松绿毛毡贴合哑光象牙白金属回形针，轻夹书页不伤纸张，在阅读的间隙留下一抹静谧松影。",
+      "descZh": "深松绿毛毡贴合哑光象牙白金属回形针，夹书页不伤纸。",
       "descEn": "Deep pine wool felt paired with matte ivory-coated brass clips that rest gently on pages without creasing cotton stock.",
       "specZh": "每套 2 枚 · 羊毛毡 + 烤漆黄铜",
       "specEn": "Set of 2 · Wool felt + coated brass",

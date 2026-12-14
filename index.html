@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./css/site.css?v=7" />
+  <link rel="stylesheet" href="./css/site.css?v=8" />
 </head>
 <body class="is-zh">
   <!-- Transparent-over-Hero -> Cotton Paper Sticky Header -->
@@ -24,10 +24,11 @@
           <span class="live-dot" aria-hidden="true"></span>
           <span data-i18n="navUpcoming">正在售票</span>
         </a>
-        <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
-        <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+        <a class="nav-link" href="#archive" data-i18n="navArchive">过往活动</a>
+        <a class="nav-link" href="#objects" data-i18n="navShop">周边</a>
         <a class="nav-link" href="#about" data-i18n="navAbout">关于青松</a>
         <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
+        <a class="nav-link" href="#donate" data-i18n="navDonate">捐赠</a>
       </nav>
 
       <div class="header-tools">
@@ -43,10 +44,11 @@
 
     <nav id="mobile-drawer" class="mobile-drawer hidden" aria-label="Mobile navigation">
       <a class="nav-link" href="#playbill"><span class="live-dot"></span><span data-i18n="navUpcoming">正在售票</span></a>
-      <a class="nav-link" href="#archive" data-i18n="navArchive">往期画廊</a>
-      <a class="nav-link" href="#objects" data-i18n="navShop">品牌周边</a>
+      <a class="nav-link" href="#archive" data-i18n="navArchive">过往活动</a>
+      <a class="nav-link" href="#objects" data-i18n="navShop">周边</a>
       <a class="nav-link" href="#about" data-i18n="navAbout">关于青松</a>
       <a class="nav-link" href="#colophon" data-i18n="navJoin">加入我们</a>
+      <a class="nav-link" href="#donate" data-i18n="navDonate">捐赠</a>
     </nav>
   </header>
 
@@ -70,7 +72,7 @@
           <div class="cinema-left">
             <p class="cinema-kicker" data-i18n="heroKicker">NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024</p>
             <h1 class="cinema-title" data-i18n="heroTitle">你好，我们是青松。</h1>
-            <p class="cinema-sub" data-i18n="heroSub">我们在纽约举办室内乐音乐会、文化对谈和社区活动，分享中国的传统与当代文化，也让不同背景的人有机会认识彼此。</p>
+            <p class="cinema-sub" data-i18n="heroSub">我们在纽约办音乐会、文化对谈和社区活动。</p>
           </div>
 
           <div class="cinema-right">
@@ -85,7 +87,7 @@
             <div class="cinema-controls">
               <button id="video-toggle-btn" class="cinema-ctrl-btn" type="button">播放画面</button>
               <span class="cinema-ctrl-sep" aria-hidden="true">·</span>
-              <a class="cinema-ctrl-btn" href="#archive" data-i18n="heroScrollCta">浏览画廊 ↓</a>
+              <a class="cinema-ctrl-btn" href="#archive" data-i18n="heroScrollCta">看过往活动 ↓</a>
             </div>
           </div>
         </div>
@@ -111,20 +113,20 @@
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">II.</span>
-          <span class="chapter-label" data-i18n="ch2Label">往期画廊 · 纽约二十三场相聚</span>
+          <span class="chapter-label" data-i18n="ch2Label">过往活动 · 23 场</span>
           <span class="chapter-right">PINEASE 001 — 023</span>
         </div>
 
         <div class="gallery-head">
           <div>
-            <h2 class="section-display" data-i18n="archiveTitle">往期活动画廊</h2>
-            <p class="gallery-lead" data-i18n="archiveAside">按时间顺序等高陈列的二十三场现场记忆。左右拖动或点击年份刻度漫步展墙，点击任意一幅开启全屏画册。</p>
+            <h2 class="section-display" data-i18n="archiveTitle">过往活动</h2>
+            <p class="gallery-lead" data-i18n="archiveAside">共 23 场。左右滑动查看，点击照片可以看大图。</p>
           </div>
 
           <div class="gallery-toolbar">
             <div id="filter-tabs" class="filter-tabs" role="tablist" aria-label="Event category"></div>
             <div class="view-switch" role="group" aria-label="Gallery view">
-              <button id="view-corridor-btn" class="view-btn is-active" type="button" data-i18n="viewCorridor">长廊</button>
+              <button id="view-corridor-btn" class="view-btn is-active" type="button" data-i18n="viewCorridor">滑动</button>
               <span class="tool-sep" aria-hidden="true">/</span>
               <button id="view-grid-btn" class="view-btn" type="button" data-i18n="viewGrid">网格</button>
             </div>
@@ -170,16 +172,16 @@
             <button id="coaster-spin-btn" class="coaster-disk" type="button" aria-label="Rotate coaster">
               <img src="./assets/merch/coaster.jpg" alt="青松胡桃木镶金 AR 纪念杯垫" />
             </button>
-            <p class="coaster-hint" data-i18n="coasterHint">轻点转动杯垫 · 每次旋转 45°</p>
+            <p class="coaster-hint" data-i18n="coasterHint">点击旋转，每次 45°</p>
           </div>
 
           <div class="interlude-copy">
-            <p class="mono-kicker" data-i18n="interludeKicker">EXHIBITION OBJECT · 实体与数字的交界</p>
-            <h2 class="interlude-title" data-i18n="interludeTitle">把二十四场纽约相聚，<br />刻进一枚胡桃木杯垫里。</h2>
-            <p class="interlude-desc" data-i18n="interludeDesc">北美胡桃木外框镶嵌深松绿珐琅与金线雪花松纹。无需下载任何 App，用手机镜头对准杯垫轻轻旋转，二十四场音乐会与游园画册便会在掌间依次翻页。</p>
+            <p class="mono-kicker" data-i18n="interludeKicker">纪念杯垫</p>
+            <h2 class="interlude-title" data-i18n="interludeTitle">24 场活动，<br />做进一枚杯垫。</h2>
+            <p class="interlude-desc" data-i18n="interludeDesc">胡桃木杯垫，中间是松绿色和金色纹样。用手机对着杯垫转一转，就能翻看这 24 场活动，不用下载 App。</p>
             <div class="interlude-actions">
-              <a class="ed-link is-pine" href="https://pinease-coaster.vercel.app/" target="_blank" rel="noopener" data-i18n="arCameraCta">打开手机 AR 扫杯垫 →</a>
-              <a class="ed-link" href="https://pinease-coaster.vercel.app/demo.html" target="_blank" rel="noopener" data-i18n="arPreviewCta">桌面端互动预览 →</a>
+              <a class="ed-link is-pine" href="https://pinease-coaster.vercel.app/" target="_blank" rel="noopener" data-i18n="arCameraCta">用手机查看 →</a>
+              <a class="ed-link" href="https://pinease-coaster.vercel.app/demo.html" target="_blank" rel="noopener" data-i18n="arPreviewCta">在电脑上预览 →</a>
             </div>
           </div>
         </div>
@@ -191,14 +193,14 @@
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">III.</span>
-          <span class="chapter-label" data-i18n="ch3Label">品牌周边 · 青松器物</span>
-          <span class="chapter-right">OBJECTS &amp; EDITIONS</span>
+          <span class="chapter-label" data-i18n="ch3Label">周边</span>
+          <span class="chapter-right">SHOP</span>
         </div>
 
         <div class="gallery-head">
           <div>
-            <h2 class="section-display" data-i18n="objectsTitle">留在日常里的松影</h2>
-            <p class="gallery-lead" data-i18n="objectsAside">以深松绿、温润棉纸与天然原木打造的九件日常器物。所有周边净收益全数回馈青松 501(c)(3) 非营利文化与音乐项目。</p>
+            <h2 class="section-display" data-i18n="objectsTitle">周边</h2>
+            <p class="gallery-lead" data-i18n="objectsAside">共九件。去掉成本后，销售收入用于支持青松的活动。</p>
           </div>
         </div>
 
@@ -265,49 +267,47 @@
       <div class="wrap">
         <div class="chapter-bar">
           <span class="chapter-num">IV.</span>
-          <span class="chapter-label" data-i18n="ch4Label">加入我们与赞助 · 书末记</span>
-          <span class="chapter-right">COLOPHON</span>
+          <span class="chapter-label" data-i18n="ch4Label">加入我们</span>
+          <span class="chapter-right">JOIN</span>
         </div>
 
         <div class="colophon-top">
           <div class="colophon-manifesto">
-            <h2 class="section-display" data-i18n="joinTitle">在快节奏的纽约，<br />与我们一起守住一间安静的音乐厅。</h2>
-            <p class="colophon-lead" data-i18n="joinLead">青松由一群热爱音乐、影像、设计与公共文化的志愿者共同维系。如果你也想把真正有温度的艺术现场带给这座城市，欢迎写信告诉我们你的故事。</p>
-            <a class="btn-pine" href="mailto:info@pinease.us?subject=Volunteer%20with%20PINEASE" data-i18n="joinEmailCta">致信 info@pinease.us 加入我们 →</a>
+            <h2 class="section-display" data-i18n="joinTitle">想做志愿者，<br />直接写邮件给我们。</h2>
+            <p class="colophon-lead" data-i18n="joinLead">目前需要摄影、现场协调、设计和文案。请发邮件到 info@pinease.us。</p>
+            <a class="btn-pine" href="mailto:info@pinease.us?subject=Volunteer%20with%20PINEASE" data-i18n="joinEmailCta">发邮件加入</a>
           </div>
 
           <div id="roles-list" class="roles-ledger"></div>
         </div>
 
-        <div class="patronage-band">
-          <div class="patronage-left">
-            <p class="mono-kicker" data-i18n="supportKicker">PATRONAGE · 501(C)(3) TAX-EXEMPT</p>
-            <h3 class="patronage-title" data-i18n="supportTitle">支持青松非营利使命</h3>
-            <p class="patronage-desc" data-i18n="supportDesc">Pinease Association, Inc. 为美国联邦注册 501(c)(3) 非营利组织（EIN 99-3717078）。每一笔免税捐赠都直接用于教堂与剧场租赁、青年音乐家酬劳与低门槛公众票务。</p>
+        <div class="follow-row">
+          <span class="mono-kicker" data-i18n="followLabel">关注</span>
+          <div class="inline-links">
+            <a class="ed-link" href="https://www.instagram.com/pinease.us/" target="_blank" rel="noopener">Instagram</a>
+            <a class="ed-link" href="https://www.youtube.com/@Pinease-NYC" target="_blank" rel="noopener">YouTube</a>
+            <a class="ed-link" href="https://www.facebook.com/PineaseNYC/" target="_blank" rel="noopener">Facebook</a>
+            <a class="ed-link" href="https://www.linkedin.com/company/pinease/" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="ed-link" href="mailto:info@pinease.us">info@pinease.us</a>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="patronage-right">
-            <div class="patronage-group">
-              <span class="mono-kicker" data-i18n="donateWays">捐赠通道</span>
-              <div class="inline-links">
-                <a class="ed-link" href="https://www.zeffy.com/en-US/donation-form/donate-to-support-pinease" target="_blank" rel="noopener" data-i18n="donateZeffy">Zeffy（零手续费）→</a>
-                <a class="ed-link" href="https://donate.stripe.com/fZe03SgZ43JAfKM6oo" target="_blank" rel="noopener">Stripe →</a>
-                <a class="ed-link" href="https://www.paypal.com/donate/?hosted_button_id=KAAZSPBQTTAD6" target="_blank" rel="noopener">PayPal →</a>
-                <span class="zelle-note">Zelle: info@pinease.us</span>
-              </div>
-            </div>
-
-            <div class="patronage-group">
-              <span class="mono-kicker" data-i18n="followLabel">关注与联系</span>
-              <div class="inline-links">
-                <a class="ed-link" href="https://www.instagram.com/pinease.us/" target="_blank" rel="noopener">Instagram</a>
-                <a class="ed-link" href="https://www.youtube.com/@Pinease-NYC" target="_blank" rel="noopener">YouTube</a>
-                <a class="ed-link" href="https://www.facebook.com/PineaseNYC/" target="_blank" rel="noopener">Facebook</a>
-                <a class="ed-link" href="https://www.linkedin.com/company/pinease/" target="_blank" rel="noopener">LinkedIn</a>
-                <a class="ed-link" href="mailto:info@pinease.us">info@pinease.us</a>
-              </div>
-            </div>
+    <section id="donate" class="donate-section" aria-labelledby="donate-title">
+      <div class="wrap donate-panel">
+        <div>
+          <p class="mono-kicker" data-i18n="supportKicker">501(C)(3) · 捐赠可抵税</p>
+          <h2 id="donate-title" class="donate-title" data-i18n="supportTitle">捐赠支持青松</h2>
+          <p class="donate-desc" data-i18n="supportDesc">青松是美国注册的 501(c)(3) 非营利组织。捐款可以抵税，用于场地、音乐家费用和办活动。EIN 99-3717078。</p>
+        </div>
+        <div class="donate-actions">
+          <a class="donate-primary" href="https://www.zeffy.com/en-US/donation-form/donate-to-support-pinease" target="_blank" rel="noopener" data-i18n="donateZeffy">用 Zeffy 捐赠</a>
+          <div class="donate-secondary">
+            <a class="donate-alt" href="https://donate.stripe.com/fZe03SgZ43JAfKM6oo" target="_blank" rel="noopener" data-i18n="donateStripe">Stripe</a>
+            <a class="donate-alt" href="https://www.paypal.com/donate/?hosted_button_id=KAAZSPBQTTAD6" target="_blank" rel="noopener" data-i18n="donatePaypal">PayPal</a>
           </div>
+          <p class="donate-note" data-i18n="donateNote">建议用 Zeffy，平台不收手续费。也可以用 Zelle 转到 info@pinease.us。</p>
         </div>
       </div>
     </section>
@@ -355,7 +355,7 @@
   <div id="bag-overlay" class="overlay-backdrop hidden" role="dialog" aria-modal="true" aria-label="Shopping Bag">
     <aside class="bag-drawer">
       <div class="drawer-head">
-        <h3 class="drawer-title" data-i18n="bagTitle">所选器物</h3>
+        <h3 class="drawer-title" data-i18n="bagTitle">购物袋</h3>
         <button id="bag-close-btn" class="close-btn" type="button" aria-label="Close">×</button>
       </div>
       <div id="bag-items" class="bag-items"></div>
@@ -364,7 +364,7 @@
           <span data-i18n="bagSubtotal">小计</span>
           <span id="bag-total-num" class="bag-total-num">$0</span>
         </div>
-        <button id="bag-checkout-btn" class="btn-pine" type="button" data-i18n="bagCheckout">发送预约清单 · 现场自提或邮寄 →</button>
+        <button id="bag-checkout-btn" class="btn-pine" type="button" data-i18n="bagCheckout">发邮件预约</button>
         <p id="bag-checkout-msg" class="checkout-notice"></p>
       </div>
     </aside>
@@ -375,6 +375,6 @@
     <div id="modal-sheet" class="modal-sheet"></div>
   </div>
 
-  <script src="./js/site.js?v=6"></script>
+  <script src="./js/site.js?v=7"></script>
 </body>
 </html>

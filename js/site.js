@@ -22,18 +22,19 @@
     zh: {
       pageTitle: '青松 PINEASE · 纽约文化与音乐非营利平台',
       navUpcoming: '正在售票',
-      navArchive: '往期画廊',
-      navShop: '品牌周边',
+      navArchive: '过往活动',
+      navShop: '周边',
       navAbout: '关于青松',
       navJoin: '加入我们',
+      navDonate: '捐赠',
       bagLabel: '袋',
       heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
       heroTitle: '你好，我们是青松。',
-      heroSub: '我们在纽约举办室内乐音乐会、文化对谈和社区活动，分享中国的传统与当代文化，也让不同背景的人有机会认识彼此。',
+      heroSub: '我们在纽约办音乐会、文化对谈和社区活动。',
       heroTicketCta: '冬日颂歌',
       videoPause: '暂停画面',
       videoPlay: '播放画面',
-      heroScrollCta: '浏览画廊 ↓',
+      heroScrollCta: '看过往活动 ↓',
       aboutKicker: '纽约曼哈顿 · 501(c)(3) 非营利机构',
       aboutMission: '青松是一家位于纽约曼哈顿的 501(c)(3) 非营利机构。我们通过文化活动和教育项目，帮助在美华人移民和学生参与文化交流，融入当地社区。',
       aboutPrograms: '我们的教育项目涵盖艺术、音乐、人文、创业和青少年发展。门票收入仅用于支付场地租赁、嘉宾交通等必要开支。',
@@ -55,62 +56,66 @@
       teamEvents: '活动支持',
       aboutOriginal: '查看旧站团队照片与完整介绍 ↗',
       ch1Label: '正在售票 · 当季音乐会节目单',
-      ch2Label: '往期画廊 · 纽约二十三场相聚',
-      archiveTitle: '往期活动画廊',
-      archiveAside: '按时间顺序等高陈列的二十三场现场记忆。左右拖动、滚轮滑行或点击年份刻度漫步展墙，点击任意一幅开启全屏画册。',
-      viewCorridor: '长廊',
+      ch2Label: '过往活动 · 23 场',
+      archiveTitle: '过往活动',
+      archiveAside: '共 23 场。左右滑动查看，点击照片可以看大图。',
+      viewCorridor: '滑动',
       viewGrid: '网格',
-      readRecap: '阅读完整回顾 →',
-      coasterHint: '轻点转动杯垫 · 每次旋转 45°',
-      interludeKicker: 'EXHIBITION OBJECT · 实体与数字的交界',
-      interludeTitleHtml: '把二十四场纽约相聚，<br />刻进一枚胡桃木杯垫里。',
-      interludeDesc: '北美胡桃木外框镶嵌深松绿珐琅与金线雪花松纹。无需下载任何 App，用手机镜头对准杯垫轻轻旋转，二十四场音乐会与游园画册便会在掌间依次翻页。',
-      arCameraCta: '打开手机 AR 扫杯垫 →',
-      arPreviewCta: '桌面端互动预览 →',
-      ch3Label: '品牌周边 · 青松器物',
-      objectsTitle: '留在日常里的松影',
-      objectsAside: '以深松绿、温润棉纸与天然原木打造的九件日常器物。所有周边净收益全数回馈青松 501(c)(3) 非营利文化与音乐项目。',
-      ch4Label: '加入我们与赞助 · 书末记',
-      joinTitleHtml: '在快节奏的纽约，<br />与我们一起守住一间安静的音乐厅。',
-      joinLead: '青松由一群热爱音乐、影像、设计与公共文化的志愿者共同维系。如果你也想把真正有温度的艺术现场带给这座城市，欢迎写信告诉我们你的故事。',
-      joinEmailCta: '致信 info@pinease.us 加入我们 →',
-      supportKicker: 'PATRONAGE · 501(C)(3) TAX-EXEMPT',
-      supportTitle: '支持青松非营利使命',
-      supportDesc: 'Pinease Association, Inc. 为美国联邦注册 501(c)(3) 非营利组织（EIN 99-3717078）。每一笔免税捐赠都直接用于教堂与剧场租赁、青年音乐家酬劳与低门槛公众票务。',
-      donateWays: '捐赠通道',
-      donateZeffy: 'Zeffy（零手续费）→',
-      followLabel: '关注与联系',
-      bagTitle: '所选器物',
+      readRecap: '查看回顾 →',
+      coasterHint: '点击旋转，每次 45°',
+      interludeKicker: '纪念杯垫',
+      interludeTitleHtml: '24 场活动，<br />做进一枚杯垫。',
+      interludeDesc: '胡桃木杯垫，中间是松绿色和金色纹样。用手机对着杯垫转一转，就能翻看这 24 场活动，不用下载 App。',
+      arCameraCta: '用手机查看 →',
+      arPreviewCta: '在电脑上预览 →',
+      ch3Label: '周边',
+      objectsTitle: '周边',
+      objectsAside: '共九件。去掉成本后，销售收入用于支持青松的活动。',
+      ch4Label: '加入我们',
+      joinTitleHtml: '想做志愿者，<br />直接写邮件给我们。',
+      joinLead: '目前需要摄影、现场协调、设计和文案。请发邮件到 info@pinease.us。',
+      joinEmailCta: '发邮件加入',
+      supportKicker: '501(C)(3) · 捐赠可抵税',
+      supportTitle: '捐赠支持青松',
+      supportDesc: '青松是美国注册的 501(c)(3) 非营利组织。捐款可以抵税，用于场地、音乐家费用和办活动。EIN 99-3717078。',
+      donateWays: '捐赠方式',
+      donateZeffy: '用 Zeffy 捐赠',
+      donateStripe: 'Stripe',
+      donatePaypal: 'PayPal',
+      donateNote: '建议用 Zeffy，平台不收手续费。也可以用 Zelle 转到 info@pinease.us。',
+      followLabel: '关注',
+      bagTitle: '购物袋',
       bagSubtotal: '小计',
-      bagCheckout: '发送预约清单 · 现场自提或邮寄 →',
-      bagEmpty: '袋中尚空，不妨从周边器物中挑选一件带走。',
-      checkoutPrompt: '当前为官网样品预览；点击结账将生成预约邮件（支持音乐会现场自提或纽约邮寄）。',
+      bagCheckout: '发邮件预约',
+      bagEmpty: '购物袋是空的。',
+      checkoutPrompt: '现在是预览。结账会生成一封预约邮件，可以选择现场自提或寄到纽约。',
       keyArtists: '演奏阵容',
       keyTime: '演出时间',
-      keyVenue: '剧场地点',
+      keyVenue: '地点',
       keyAdmission: '公众票价',
       onSale: '正在售票',
-      detailsLink: '阅读公众号推文 →',
-      addShort: '+ 入袋',
-      addedShort: '已入袋 ✓',
-      addToBag: '收入袋中',
+      detailsLink: '查看推文 →',
+      addShort: '+ 加入',
+      addedShort: '已加入 ✓',
+      addToBag: '加入购物袋',
       tryAr: '体验 AR →',
     },
     en: {
       pageTitle: 'PINEASE · New York Cultural & Music Nonprofit',
       navUpcoming: 'Playbill',
-      navArchive: 'Gallery',
+      navArchive: 'Past Events',
       navShop: 'Shop',
       navAbout: 'About Us',
       navJoin: 'Join Us',
+      navDonate: 'Donate',
       bagLabel: 'Bag',
       heroKicker: 'NEW YORK · 501(C)(3) NONPROFIT · ISSUE 024',
       heroTitle: 'Hi, we’re Pinease.',
-      heroSub: 'We host chamber music concerts, cultural talks, and community events in New York to share traditional and contemporary Chinese culture and bring people from different backgrounds together.',
+      heroSub: 'We host concerts, cultural talks, and community events in New York.',
       heroTicketCta: 'Songs of Winter',
-      videoPause: 'Pause Reel',
-      videoPlay: 'Play Reel',
-      heroScrollCta: 'Explore Gallery ↓',
+      videoPause: 'Pause',
+      videoPlay: 'Play',
+      heroScrollCta: 'See past events ↓',
       aboutKicker: 'Manhattan, New York · 501(c)(3) nonprofit',
       aboutMission: 'Pinease is a 501(c)(3) nonprofit based in Manhattan. Through cultural events and educational programs, we help Chinese immigrants and students in the United States take part in cultural exchange and connect with their local communities.',
       aboutPrograms: 'Our educational programs cover the arts, music, humanities, entrepreneurship, and youth development. Ticket proceeds go solely toward essential costs such as venue rental and guest transportation.',
@@ -132,42 +137,45 @@
       teamEvents: 'Event Support',
       aboutOriginal: 'Team photos & full bios on the original site ↗',
       ch1Label: 'On Sale Now · Seasonal Playbill',
-      ch2Label: 'Archival Gallery · 23 NYC Gatherings',
-      archiveTitle: 'Past Events Gallery',
-      archiveAside: 'Twenty-three evenings hung level along a chronological corridor. Drag, scroll, or jump by year—click any frame for full-screen curatorial view.',
-      viewCorridor: 'Corridor',
+      ch2Label: 'Past Events · 23',
+      archiveTitle: 'Past Events',
+      archiveAside: '23 events. Scroll sideways, or click a photo to see it larger.',
+      viewCorridor: 'Scroll',
       viewGrid: 'Grid',
-      readRecap: 'Read full story →',
-      coasterHint: 'Click to turn · 45° per step',
-      interludeKicker: 'EXHIBITION OBJECT · PRINT MEETS WEBAR',
-      interludeTitleHtml: 'Twenty-four New York evenings,<br />inlaid into one walnut coaster.',
-      interludeDesc: 'American walnut framed around deep pine enamel and gold filigree. Point any mobile camera at the coaster—no app needed—and rotate it gently to turn through all 24 gatherings.',
-      arCameraCta: 'Launch Mobile AR →',
-      arPreviewCta: 'Desktop interactive preview →',
-      ch3Label: 'Brand Merchandise · Objects & Editions',
-      objectsTitle: 'Quiet objects for daily rituals',
-      objectsAside: 'Nine everyday pieces in deep pine, cotton paper, and solid wood. All net proceeds directly fund our 501(c)(3) cultural and live-music programs.',
-      ch4Label: 'Volunteers & Patronage · Colophon',
-      joinTitleHtml: 'Help keep a quiet room<br />for live arts in New York.',
-      joinLead: 'Pinease is sustained by volunteers who care deeply about chamber music, visual craft, film, and civic hospitality. Write to us if you would like to shape our next season.',
-      joinEmailCta: 'Write to info@pinease.us →',
-      supportKicker: 'PATRONAGE · 501(C)(3) TAX-EXEMPT',
-      supportTitle: 'Support Our Nonprofit Mission',
-      supportDesc: 'Pinease Association, Inc. is a registered US 501(c)(3) nonprofit (EIN 99-3717078). Tax-deductible gifts directly underwrite historic venues, artist honorariums, and accessible ticket pricing.',
-      donateWays: 'Ways to Give',
-      donateZeffy: 'Zeffy (0% fee) →',
-      followLabel: 'Follow & Correspondence',
-      bagTitle: 'Selected Objects',
+      readRecap: 'Read more →',
+      coasterHint: 'Click to turn · 45° each time',
+      interludeKicker: 'Commemorative coaster',
+      interludeTitleHtml: '24 events,<br />on one coaster.',
+      interludeDesc: 'A walnut coaster with green and gold in the center. Point your phone at it and turn it to browse all 24 events. No app needed.',
+      arCameraCta: 'Open on your phone →',
+      arPreviewCta: 'Preview on a computer →',
+      ch3Label: 'Shop',
+      objectsTitle: 'Shop',
+      objectsAside: 'Nine items. After costs, sales support Pinease events.',
+      ch4Label: 'Join Us',
+      joinTitleHtml: 'Want to volunteer?<br />Send us an email.',
+      joinLead: 'We need help with photos, event coordination, design, and writing. Email info@pinease.us.',
+      joinEmailCta: 'Email us',
+      supportKicker: '501(C)(3) · TAX-DEDUCTIBLE',
+      supportTitle: 'Donate to Pinease',
+      supportDesc: 'Pinease is a registered US 501(c)(3) nonprofit. Gifts are tax-deductible and pay for venues, musicians, and events. EIN 99-3717078.',
+      donateWays: 'Ways to give',
+      donateZeffy: 'Donate with Zeffy',
+      donateStripe: 'Stripe',
+      donatePaypal: 'PayPal',
+      donateNote: 'Zeffy charges no platform fee. You can also send Zelle to info@pinease.us.',
+      followLabel: 'Follow',
+      bagTitle: 'Bag',
       bagSubtotal: 'Subtotal',
-      bagCheckout: 'Draft Reservation · Concert Pickup or Post →',
-      bagEmpty: 'Your bag is currently empty.',
-      checkoutPrompt: 'Preview storefront — checkout drafts an email reservation for concert pickup or NYC post.',
+      bagCheckout: 'Email to reserve',
+      bagEmpty: 'Your bag is empty.',
+      checkoutPrompt: 'This is a preview. Checkout writes an email so you can pick up at an event or have it mailed in New York.',
       keyArtists: 'Performers',
       keyTime: 'Date & Time',
-      keyVenue: 'Sanctuary',
+      keyVenue: 'Venue',
       keyAdmission: 'Admission',
       onSale: 'On Sale',
-      detailsLink: 'Program Notes →',
+      detailsLink: 'Read the post →',
       addShort: '+ Add',
       addedShort: 'Added ✓',
       addToBag: 'Add to Bag',
@@ -176,10 +184,10 @@
   };
 
   var ROLES = [
-    { num: '01', zh: '摄影摄像与剪辑', en: 'Photography & Film', descZh: '记录音乐会与沙龙现场光影，沉淀画册级静帧与回顾短片。', descEn: 'Capture chamber recitals and salons on stills and motion.' },
-    { num: '02', zh: '演出制作与现场统筹', en: 'Concert Production', descZh: '协助教堂场馆对接、舞台流程、艺术家接待与观众入场体验。', descEn: 'Coordinate venues, stage flow, artist hospitality, and front-of-house.' },
-    { num: '03', zh: '平面与器物设计', en: 'Print & Object Design', descZh: '参与海报、节目单、纸本画册、品牌周边与交互网页设计。', descEn: 'Shape posters, playbills, brand objects, and editorial web craft.' },
-    { num: '04', zh: '双语编辑与社群合作', en: 'Editorial & Outreach', descZh: '撰写双语乐评、人物专访，维护公众号、Instagram 与城市伙伴。', descEn: 'Author bilingual notes, artist interviews, and community partnerships.' },
+    { num: '01', zh: '摄影和剪辑', en: 'Photo & Video', descZh: '拍活动照片和视频，剪回顾短片。', descEn: 'Take event photos and videos, and edit recap clips.' },
+    { num: '02', zh: '现场协调', en: 'Event Coordination', descZh: '联系场地，安排舞台、接待和入场。', descEn: 'Coordinate the venue, stage, guest welcome, and check-in.' },
+    { num: '03', zh: '设计', en: 'Design', descZh: '做海报、节目单、周边和网页。', descEn: 'Design posters, programs, merchandise, and the website.' },
+    { num: '04', zh: '文案和社媒', en: 'Writing & Social', descZh: '写中英文介绍，更新公众号和 Instagram。', descEn: 'Write in Chinese and English, and update WeChat and Instagram.' },
   ];
 
   var FILTERS = [
@@ -395,17 +403,20 @@
     trackEl.classList.remove('is-dragging');
   });
 
-  // Gentle vertical-wheel-to-horizontal glide when hovering corridor (hands back scroll at edges)
-  trackEl.addEventListener('wheel', function (ev) {
-    if (Math.abs(ev.deltaY) <= Math.abs(ev.deltaX)) return;
+  // Turn a vertical wheel into sideways movement while the row still has room.
+  document.getElementById('corridor-shell').addEventListener('wheel', function (ev) {
+    if (state.galleryView !== 'corridor' || ev.ctrlKey) return;
+    if (Math.abs(ev.deltaX) > Math.abs(ev.deltaY)) return;
     var maxScroll = trackEl.scrollWidth - trackEl.clientWidth;
-    if (maxScroll <= 0) return;
-    var atStart = trackEl.scrollLeft <= 1 && ev.deltaY < 0;
-    var atEnd = trackEl.scrollLeft >= maxScroll - 1 && ev.deltaY > 0;
-    if (!atStart && !atEnd) {
-      ev.preventDefault();
-      trackEl.scrollLeft += ev.deltaY * 1.1;
-    }
+    if (maxScroll <= 1) return;
+    var delta = ev.deltaY;
+    if (ev.deltaMode === 1) delta *= 16;
+    else if (ev.deltaMode === 2) delta *= trackEl.clientWidth;
+    var atStart = trackEl.scrollLeft <= 1 && delta < 0;
+    var atEnd = trackEl.scrollLeft >= maxScroll - 1 && delta > 0;
+    if (atStart || atEnd) return;
+    ev.preventDefault();
+    trackEl.scrollLeft += delta;
   }, { passive: false });
 
   document.getElementById('corridor-prev').onclick = function () {
@@ -802,7 +813,7 @@
       return '- ' + (isZh ? b.nameZh : b.nameEn) + (b.varZh ? ' (' + (isZh ? b.varZh : b.varEn) + ')' : '') + ' × ' + b.qty + ' = $' + (b.qty * b.price);
     });
     var total = state.bag.reduce(function (s, b) { return s + b.qty * b.price; }, 0);
-    var subject = encodeURIComponent(isZh ? '青松器物志预约清单' : 'PINEASE Objects Reservation');
+    var subject = encodeURIComponent(isZh ? '青松周边预约' : 'Pinease shop reservation');
     var body = encodeURIComponent(lines.join('\n') + '\n\nTotal: $' + total + ' USD\n');
     window.location.href = 'mailto:info@pinease.us?subject=' + subject + '&body=' + body;
   };
